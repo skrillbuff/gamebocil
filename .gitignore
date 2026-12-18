@@ -1,0 +1,10 @@
+# OS / editor junk
+Thumbs.db
+ehthumbs.db
+Desktop.ini
+.DS_Store
+*~
+
+# Node (folder tools/ berisi skrip QA)
+node_modules/
+npm-debug.log*

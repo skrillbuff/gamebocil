@@ -1,0 +1,1253 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#f7d9ff">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%83%3C/text%3E%3C/svg%3E">
+<title>Pesta Dansa — Putri Kanaya</title>
+<style>
+  :root{
+    --pink:#ff8fb8; --rose:#ff5f7a; --lav:#b9a7ff; --gold:#ffd166;
+    --cream:#fff6e6; --ink:#4a2b4f;
+    --font:"Comic Sans MS","Segoe UI Rounded","Trebuchet MS",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;overflow:hidden;background:#f3d9ff;color:#4a2b4f;
+    font-family:var(--font);-webkit-user-select:none;user-select:none}
+  button{font-family:inherit}
+  a{color:inherit}
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+
+  .scene{position:absolute;inset:0;z-index:0;overflow:hidden;
+    background:linear-gradient(180deg,#efe0ff 0%,#f7d9ff 34%,#ffd6ea 62%,#ffe3cf 100%)}
+  .wall-line{position:absolute;left:0;right:0;bottom:26%;height:10px;z-index:1;
+    background:linear-gradient(180deg,#ffd166,#e0a12b);box-shadow:0 4px 12px rgba(120,50,90,.15)}
+  .window{position:absolute;top:11%;width:21%;height:36%;z-index:0;
+    border:7px solid #e8b85a;border-radius:52% 52% 8px 8px/34% 34% 8px 8px;
+    background:linear-gradient(180deg,#2b2350,#4a3a78 55%,#7d6aa8);
+    box-shadow:inset 0 0 26px rgba(255,255,255,.25),0 8px 20px rgba(120,50,90,.18);overflow:hidden}
+  .window.l{left:7%}
+  .window.r{right:7%}
+  .window::before{content:"";position:absolute;left:50%;top:0;bottom:0;width:5px;
+    transform:translateX(-50%);background:#e8b85a;opacity:.85}
+  .window::after{content:"";position:absolute;left:0;right:0;top:52%;height:4px;
+    background:#e8b85a;opacity:.75}
+  .window .moon{position:absolute;right:18%;top:16%;width:24%;aspect-ratio:1;border-radius:50%;
+    background:radial-gradient(circle at 35% 30%,#fffbe6,#ffe9a8 60%,#ffd166);
+    box-shadow:0 0 22px rgba(255,233,168,.9)}
+  .window .star{position:absolute;width:3px;height:3px;border-radius:50%;background:#fff;opacity:.9}
+  .chandelier{position:absolute;top:30px;left:50%;transform:translateX(-50%);
+    width:clamp(118px,27vw,166px);z-index:2;pointer-events:none;
+    filter:drop-shadow(0 6px 10px rgba(120,50,90,.18))}
+  .chandelier svg{display:block;width:100%;height:auto}
+  .note{position:absolute;z-index:2;pointer-events:none;color:#a678e8;opacity:.65;
+    font-size:clamp(18px,4.4vw,26px);animation:floatNote 6s ease-in-out infinite;
+    text-shadow:0 2px 6px rgba(255,255,255,.7)}
+  @keyframes floatNote{0%,100%{transform:translateY(0) rotate(-6deg)}
+    50%{transform:translateY(-16px) rotate(8deg)}}
+
+  .floor{position:absolute;left:0;right:0;bottom:0;height:27%;z-index:1;
+    background:linear-gradient(180deg,#f3cfb2,#e8b18c)}
+  .dancefloor{position:absolute;left:50%;bottom:4px;transform:translateX(-50%);
+    width:min(94vw,540px);height:clamp(64px,11vh,94px);z-index:1;border-radius:50%;
+    border:5px solid #e8b85a;
+    background:conic-gradient(#fff2fa 0 25%,#e7c8f7 0 50%,#fff2fa 0 75%,#e7c8f7 0);
+    background-size:54px 54px;
+    box-shadow:0 10px 24px rgba(120,50,90,.2),inset 0 0 30px rgba(255,255,255,.65)}
+  .sparkle{position:absolute;color:#fff;font-size:18px;opacity:.85;z-index:2;
+    animation:tw 3s ease-in-out infinite;text-shadow:0 0 10px #ffd166}
+  @keyframes tw{50%{opacity:.2;transform:scale(.7)}}
+
+  .hud{position:relative;z-index:20;display:flex;align-items:center;gap:8px;
+    padding:calc(7px + env(safe-area-inset-top)) 12px 4px}
+  .hud-btn{width:44px;height:44px;flex:0 0 auto;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.7);background:rgba(255,255,255,.4);
+    backdrop-filter:blur(8px);color:#6b2f64;font-size:19px;display:grid;place-items:center;
+    text-decoration:none;transition:transform .12s;box-shadow:0 4px 12px rgba(120,50,90,.12)}
+  .hud-btn:active{transform:scale(.92)}
+  .hud-right{display:flex;gap:6px;margin-left:auto}
+  .crown{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    min-width:0;max-width:330px;margin:0 auto;padding:7px 11px;border-radius:999px;
+    background:rgba(255,255,255,.42);border:1px solid rgba(255,255,255,.75)}
+  .crown-ico{font-size:15px}
+  .pearls{display:flex;gap:5px}
+  .pearl{width:10px;height:10px;border-radius:3px;transform:rotate(45deg);
+    background:rgba(120,60,110,.18);transition:.25s}
+  .pearl.on{background:radial-gradient(circle at 35% 30%,#fff,#ffd1e3 45%,#ff8fb8);
+    box-shadow:0 0 9px rgba(255,143,184,.95)}
+
+  .prompt{position:relative;z-index:15;display:flex;align-items:center;gap:11px;
+    width:calc(100% - 24px);max-width:640px;margin:5px auto 0;padding:9px 11px;border-radius:24px;
+    background:rgba(255,255,255,.58);border:1px solid rgba(255,255,255,.85);
+    backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(120,50,90,.12)}
+  .prompt-icon{width:52px;height:52px;flex:0 0 auto;border-radius:17px;
+    background:linear-gradient(160deg,#fffdf3,#ffe9f4);display:grid;place-items:center;
+    box-shadow:inset 0 -3px 0 rgba(120,50,90,.08)}
+  .prompt-icon svg{width:40px;height:40px;display:block}
+  .prompt-main{flex:1;min-width:0}
+  .prompt-text{font-size:clamp(17px,4.7vw,22px);font-weight:700;line-height:1.1;color:#4a2b4f}
+  .prompt-sub{font-size:12px;color:#8a6a88;margin-top:2px;line-height:1.2;white-space:nowrap;
+    overflow:hidden;text-overflow:ellipsis}
+  .dots{display:flex;gap:5px;margin-top:5px;height:8px}
+  .dots i{width:8px;height:8px;border-radius:2px;transform:rotate(45deg);
+    background:rgba(120,60,110,.22);transition:.2s}
+  .dots i.on{background:var(--gold);box-shadow:0 0 8px var(--gold)}
+  .repeat{width:44px;height:44px;flex:0 0 auto;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.9);background:rgba(255,255,255,.5);
+    color:#6b2f64;display:grid;place-items:center}
+  .repeat svg{width:22px;height:22px;display:block}
+
+  .play{position:relative;z-index:10;flex:1;min-height:0;display:flex;flex-direction:column}
+  .stage{position:relative;flex:1;min-height:0}
+  .dancers{position:absolute;left:0;right:0;bottom:1%;z-index:4;
+    display:flex;align-items:flex-end;justify-content:center;gap:clamp(2px,2vw,18px);
+    padding:0 12px;pointer-events:none}
+  .dancer{position:relative;transform-origin:50% 100%;flex:0 0 auto;
+    animation:sway 3.6s ease-in-out infinite;animation-delay:var(--d,0s);
+    filter:drop-shadow(0 12px 14px rgba(120,50,90,.2))}
+  .dancer svg{display:block;width:100%;height:auto}
+  .dancer.putri{width:clamp(124px,33vmin,172px)}
+  .dancer.queen{width:clamp(112px,30vmin,158px);--d:-.7s}
+  .dancer.boni{width:clamp(96px,26vmin,134px);--d:-1.4s}
+  @keyframes sway{0%,100%{transform:rotate(-2.2deg)}50%{transform:rotate(2.2deg)}}
+  .dancers.beat .dancer{animation:hop .38s ease}
+  @keyframes hop{35%{transform:translateY(-14px) rotate(3deg)}70%{transform:translateY(0) rotate(-1deg)}}
+
+  .pads{position:relative;z-index:8;flex:0 0 auto;height:clamp(128px,20vh,156px);
+    display:flex;align-items:center;justify-content:center;gap:clamp(6px,2vw,14px);
+    padding:0 10px 10px}
+  .pad{width:clamp(74px,20vw,102px);aspect-ratio:1/1;border:3px solid #fff;border-radius:22px;
+    background:linear-gradient(160deg,#fffdf8,#fff0f7);cursor:pointer;
+    box-shadow:0 8px 18px rgba(120,50,90,.18),inset 0 -4px 0 rgba(120,50,90,.06);
+    display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;
+    transition:transform .12s,box-shadow .15s;padding:4px}
+  .pad .ico{width:58%;height:58%;display:grid;place-items:center}
+  .pad .ico svg{width:100%;height:100%;display:block;filter:drop-shadow(0 3px 3px rgba(120,50,90,.14))}
+  .pad .nm{font-size:clamp(8px,2.2vw,10.5px);font-weight:800;letter-spacing:.4px;
+    color:#8a5f84;text-transform:uppercase;line-height:1}
+  .pad:active{transform:scale(.94)}
+  .pad.lit{transform:translateY(-6px) scale(1.06);border-color:var(--c);
+    box-shadow:0 0 0 6px color-mix(in srgb,var(--c) 40%,transparent),0 0 30px var(--c)}
+  .pad.wrong{animation:shake .4s ease}
+  @keyframes shake{25%{transform:translateX(-6px) rotate(-3deg)}75%{transform:translateX(6px) rotate(3deg)}}
+  .pad.hint{animation:hintGlow 1.1s ease-in-out infinite}
+  @keyframes hintGlow{50%{box-shadow:0 0 0 5px #ffd166,0 0 28px rgba(255,209,102,.95)}}
+
+  .overlay{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;overflow:auto}
+  .overlay.show{display:grid}
+  .panel{position:relative;width:min(430px,100%);background:var(--cream);color:var(--ink);
+    border-radius:30px;padding:24px 22px;text-align:center;
+    box-shadow:0 30px 70px rgba(90,30,70,.35);animation:panelIn .3s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes panelIn{from{transform:scale(.9) translateY(12px);opacity:0}}
+  .panel h2{margin:6px 0 4px;font-size:23px;line-height:1.15}
+  .panel p{margin:6px 0 14px;font-size:14.5px;line-height:1.5;color:#7a5c78}
+  .btn{border:0;border-radius:999px;font-weight:800;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;transition:transform .1s}
+  .btn.primary{background:linear-gradient(180deg,#ffe08a,#ffc94d);color:#4a3200;
+    box-shadow:0 7px 0 #c99a24,0 14px 26px rgba(0,0,0,.2);
+    font-size:18px;padding:15px 28px;min-height:58px}
+  .btn.primary:active{transform:translateY(4px);box-shadow:0 3px 0 #c99a24}
+  .btn.ghost{background:transparent;color:#7a5c78;border:2px solid #e6d2cf;
+    font-size:15px;padding:12px 22px;min-height:48px}
+  .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  #startOverlay{z-index:50;
+    background:radial-gradient(120% 80% at 50% 0%,#ffe0f2 0%,#e59ad6 55%,#8f4f8a 100%)}
+  .start-card{display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:8px;max-width:440px;width:100%;padding:6px}
+  .start-dancers{display:flex;align-items:flex-end;justify-content:center;margin-bottom:-4px}
+  .start-dancers .dancer{animation:none;filter:drop-shadow(0 12px 20px rgba(120,50,90,.3))}
+  .start-dancers .putri{width:clamp(96px,26vw,132px)}
+  .start-dancers .queen{width:clamp(86px,23vw,116px);margin-left:-14px}
+  .start-dancers .boni{width:clamp(70px,19vw,96px);margin-left:-12px}
+  .age{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#fff7d6;
+    border:1px solid rgba(255,247,214,.7);padding:4px 10px;border-radius:999px}
+  h1.title{font-size:clamp(26px,7.4vw,37px);margin:2px 0 0;line-height:1.08;
+    text-shadow:0 3px 0 rgba(120,50,90,.2)}
+  .sub{font-size:14px;opacity:.95;margin:0 0 6px;line-height:1.5;max-width:340px}
+  .link{background:none;border:0;color:rgba(90,40,80,.8);font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:8px}
+  .start-note{font-size:11px;opacity:.7;margin-top:-2px}
+
+  #rewardOverlay{background:rgba(90,30,70,.5);backdrop-filter:blur(7px);z-index:45}
+  .star-big{font-size:62px;line-height:1;animation:starPop .6s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes starPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}
+    70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1)}}
+
+  #finaleOverlay{z-index:45;overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 0%,#ffe6f4 0%,#f7a8d8 45%,#8f4f8a 100%)}
+  .finale-card{position:relative;z-index:2;width:min(430px,100%);
+    background:#fff;color:var(--ink);border-radius:30px;padding:16px 20px 22px;
+    text-align:center;box-shadow:0 30px 70px rgba(90,30,70,.35)}
+  .finale-card .finale-dancers{display:flex;justify-content:center;align-items:flex-end;height:126px;margin-bottom:2px}
+  .finale-card .finale-dancers .dancer{animation:sway 2.4s ease-in-out infinite}
+  .finale-card .finale-dancers .putri{width:112px}
+  .finale-card .finale-dancers .queen{width:104px;margin-left:-10px}
+  .finale-card .finale-dancers .boni{width:88px;margin-left:-8px}
+  .finale-card h2{font-size:23px;margin:2px 0 2px}
+  .finale-card p{font-size:14px;color:#7a5c78;margin:0 0 14px;line-height:1.45}
+
+  #breakOverlay{background:rgba(90,30,70,.55);backdrop-filter:blur(9px);z-index:60}
+  .break-icons{font-size:46px;letter-spacing:8px;margin-bottom:2px}
+
+  #parentOverlay{background:rgba(90,30,70,.6);backdrop-filter:blur(10px);z-index:80}
+  .hold{position:relative;width:100%;margin:12px 0 10px;padding:16px;border:0;
+    border-radius:18px;background:#a85fa0;color:#fff;font-size:15px;font-weight:700;
+    cursor:pointer;min-height:60px}
+  .hold .ring{position:absolute;inset:-3px;border-radius:21px;padding:3px;
+    background:conic-gradient(#ffd166 calc(var(--p,0) * 360deg),rgba(255,255,255,.2) 0);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .setting{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 0;border-bottom:1px dashed #e2d6bd;text-align:left}
+  .setting:last-of-type{border-bottom:0}
+  .setting .label{font-size:14px;font-weight:700;color:var(--ink)}
+  .setting .hint{display:block;font-size:11px;color:#9a7f96;font-weight:400;margin-top:2px}
+  .seg{display:flex;gap:3px;background:#efe4cd;padding:4px;border-radius:999px}
+  .seg button{border:0;background:none;padding:7px 11px;border-radius:999px;
+    font-size:12.5px;font-weight:700;color:#7a6a4f;cursor:pointer}
+  .seg button.on{background:#fff;color:#06323c;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .switch{border:0;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;
+    background:#d9cdb4;color:#6b5a3d;cursor:pointer;min-width:64px}
+  .switch.on{background:#1d9e83;color:#fff}
+  .mini-btn{border:0;border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:700;
+    background:#f0d7d7;color:#a33d3d;cursor:pointer}
+
+  .confetti{position:fixed;width:10px;height:14px;border-radius:3px;z-index:12;
+    pointer-events:none;animation:fall 1.9s ease-in forwards}
+  .finale-confetti{position:absolute;z-index:1}
+  @keyframes fall{to{transform:translateY(72vh) rotate(var(--rx,200deg));opacity:0}}
+  .fx{position:fixed;inset:0;pointer-events:none;z-index:12}
+
+  @media (max-height:680px){
+    .prompt{padding:6px 10px;margin-top:2px}
+    .prompt-icon{width:44px;height:44px}
+    .prompt-icon svg{width:32px;height:32px}
+    .prompt-text{font-size:clamp(15px,4.2vw,19px)}
+    .prompt-sub{font-size:11px}
+    .dancer.putri{width:clamp(108px,29vmin,132px)}
+    .dancer.queen{width:clamp(98px,26vmin,122px)}
+    .dancer.boni{width:clamp(84px,23vmin,104px)}
+    .pads{height:120px}
+    .pad{width:clamp(70px,19vw,90px);border-radius:18px}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .play{flex-direction:row}
+    .stage{flex:1}
+    .dancer.putri{width:112px}
+    .dancer.queen{width:102px}
+    .dancer.boni{width:86px}
+    .chandelier{width:92px;top:8px}
+    .dancefloor{height:58px;width:94%;bottom:2px}
+    .pads{width:44%;height:100%;display:grid;grid-template-columns:1fr 1fr;gap:8px;
+      align-content:center;padding:8px}
+    .pad{width:clamp(64px,9vw,84px);justify-self:center}
+    .hud-btn{width:38px;height:38px;font-size:16px}
+    .window{height:40%;top:8%}
+  }
+  @media (max-height:560px){
+    .start-dancers .putri{width:82px}
+    .start-dancers .queen{width:74px}
+    .start-dancers .boni{width:60px}
+    h1.title{font-size:23px}
+    .sub{font-size:12px;max-width:430px;margin-bottom:2px}
+    .start-card{gap:4px;padding:2px}
+    .btn.primary{padding:11px 22px;min-height:48px;font-size:15px}
+    .start-note{display:none}
+    .finale-card .finale-dancers{height:96px}
+    .finale-card .finale-dancers .putri{width:86px}
+    .finale-card .finale-dancers .queen{width:80px}
+    .finale-card .finale-dancers .boni{width:66px}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .dancer,.pad,.sparkle{animation:none !important}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+  <div class="scene" aria-hidden="true">
+    <div class="window l"><span class="moon"></span>
+      <span class="star" style="left:20%;top:30%"></span>
+      <span class="star" style="left:34%;top:62%"></span>
+      <span class="star" style="left:66%;top:24%"></span>
+    </div>
+    <div class="window r"><span class="moon" style="right:auto;left:16%"></span>
+      <span class="star" style="left:28%;top:58%"></span>
+      <span class="star" style="left:62%;top:28%"></span>
+      <span class="star" style="left:76%;top:68%"></span>
+    </div>
+    <div class="floor"></div>
+    <div class="wall-line"></div>
+    <span class="sparkle" style="left:20%;top:56%">✦</span>
+    <span class="sparkle" style="left:78%;top:50%;animation-delay:1s">✧</span>
+    <span class="sparkle" style="left:88%;top:70%;animation-delay:2s">✦</span>
+    <span class="sparkle" style="left:10%;top:72%;animation-delay:.6s">✧</span>
+  </div>
+
+  <header class="hud">
+    <a class="hud-btn" id="homeBtn" href="index.html" aria-label="Kembali ke menu">⌂</a>
+    <div class="crown" aria-label="Irama yang selesai">
+      <span class="crown-ico" aria-hidden="true">🎵</span>
+      <span class="pearls" id="pearls"></span>
+    </div>
+    <div class="hud-right">
+      <button class="hud-btn" id="soundBtn" type="button" aria-label="Nyalakan atau matikan suara">🔊</button>
+      <button class="hud-btn" id="parentBtn" type="button" aria-label="Menu orang tua">👤</button>
+    </div>
+  </header>
+
+  <div class="prompt" id="prompt">
+    <div class="prompt-icon" id="promptIcon" aria-hidden="true"></div>
+    <div class="prompt-main">
+      <div class="prompt-text" id="promptText" aria-live="polite">Dengarkan iramanya</div>
+      <div class="prompt-sub" id="promptSub">Ketuk drum satu kali</div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <button class="repeat" id="repeatBtn" type="button" aria-label="Ulangi irama">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.6L13 18V6L7.6 9.5H4z" fill="currentColor"/>
+        <path d="M16 8.6a4.6 4.6 0 0 1 0 6.8M18.4 6.2a7.8 7.8 0 0 1 0 11.6"
+              stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <main class="play" id="play">
+    <div class="stage" id="stage">
+      <div class="chandelier" aria-hidden="true">
+        <svg viewBox="0 0 200 140" xmlns="http://www.w3.org/2000/svg">
+          <path d="M100 0 V34" stroke="#c9912f" stroke-width="5"/>
+          <circle cx="100" cy="38" r="6" fill="#ffd166" stroke="#c9912f" stroke-width="2"/>
+          <path d="M100 44 V64" stroke="#c9912f" stroke-width="5"/>
+          <path d="M100 64 C70 64 44 74 38 92" stroke="#e8b85a" stroke-width="6" fill="none"/>
+          <path d="M100 64 C130 64 156 74 162 92" stroke="#e8b85a" stroke-width="6" fill="none"/>
+          <g fill="#fff6c8" stroke="#e0a12b" stroke-width="2.5">
+            <rect x="32" y="60" width="12" height="26" rx="3"/>
+            <rect x="94" y="40" width="12" height="26" rx="3"/>
+            <rect x="156" y="60" width="12" height="26" rx="3"/>
+          </g>
+          <g fill="#ffb347">
+            <ellipse cx="38" cy="54" rx="5" ry="8"/>
+            <ellipse cx="100" cy="34" rx="5" ry="8"/>
+            <ellipse cx="162" cy="54" rx="5" ry="8"/>
+          </g>
+          <circle cx="100" cy="74" r="8" fill="#ffe9a8" stroke="#c9912f" stroke-width="2.5"/>
+          <g fill="#dff6ff" stroke="#9fd4ef" stroke-width="1.2">
+            <path d="M38 96 l6 14 -6 14 -6 -14z"/>
+            <path d="M100 100 l6 15 -6 15 -6 -15z"/>
+            <path d="M162 96 l6 14 -6 14 -6 -14z"/>
+          </g>
+        </svg>
+      </div>
+      <span class="note" style="left:12%;top:38%">♪</span>
+      <span class="note" style="right:10%;top:32%;animation-delay:1.4s">♫</span>
+      <span class="note" style="left:22%;top:62%;animation-delay:2.6s">♩</span>
+      <span class="note" style="right:20%;top:58%;animation-delay:.8s">♪</span>
+      <div class="dancefloor" aria-hidden="true"></div>
+      <div class="dancers" id="dancers" aria-hidden="true"></div>
+    </div>
+    <div class="pads" id="pads"></div>
+    <div class="fx" id="fx" aria-hidden="true"></div>
+  </main>
+
+  <div class="overlay show" id="startOverlay">
+    <div class="start-card">
+      <div class="start-dancers" id="startDancers" aria-hidden="true"></div>
+      <span class="age">PUTRI KANAYA · 3+</span>
+      <h1 class="title">Pesta Dansa</h1>
+      <p class="sub">Dengarkan iramanya, lalu ketuk drum, tepuk, lonceng, dan tamborin bersama Putri!</p>
+      <button class="btn primary" id="startBtn" type="button" style="min-width:240px">▶ Mulai Menari</button>
+      <button class="link" id="startParent" type="button">Untuk Orang Tua</button>
+      <div class="start-note">± 4 menit · tanpa iklan · bisa offline</div>
+    </div>
+  </div>
+
+  <div class="overlay" id="rewardOverlay">
+    <div class="panel">
+      <div class="star-big">⭐</div>
+      <h2>Setengah pesta!</h2>
+      <p>Tiga irama sudah bisa. Ayo lanjut menari!</p>
+      <button class="btn primary" id="rewardNext" type="button" style="width:100%">Lanjut ▶</button>
+    </div>
+  </div>
+
+  <div class="overlay" id="finaleOverlay">
+    <div class="finale-card">
+      <div class="finale-dancers" id="finaleCast" aria-hidden="true"></div>
+      <h2>Pesta dimulai!</h2>
+      <p id="finaleText">Kanaya menari hebat bersama Putri, Ratu Es, dan Boni!</p>
+      <div class="btn-row">
+        <button class="btn primary" id="replayBtn" type="button">Main Lagi</button>
+        <a class="btn ghost" href="index.html">Kembali</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="overlay" id="breakOverlay">
+    <div class="panel">
+      <div class="break-icons">💧 🤸‍♀️</div>
+      <h2>Waktunya istirahat</h2>
+      <p>Minum air, tarik napas, dan lompat kecil. Mata dan badan juga perlu istirahat.</p>
+      <button class="hold" id="resumeHold" type="button"><span class="ring"></span> Tahan untuk lanjut (orang tua)</button>
+      <a class="btn ghost" href="index.html" style="width:100%">Selesai</a>
+    </div>
+  </div>
+
+  <div class="overlay" id="parentOverlay">
+    <div class="panel">
+      <div id="gateView">
+        <h2>Khusus Orang Tua</h2>
+        <p>Tahan tombol di bawah selama 3 detik untuk membuka pengaturan.</p>
+        <button class="hold" id="gateHold" type="button"><span class="ring"></span> Tahan 3 detik</button>
+        <button class="btn ghost" id="gateCancel" type="button" style="width:100%">Batal</button>
+      </div>
+      <div id="settingsView" hidden>
+        <h2>Pengaturan</h2>
+        <div class="setting">
+          <div><div class="label">Suara</div><span class="hint">Narasi &amp; efek suara</span></div>
+          <button class="switch" id="soundToggle" type="button" aria-pressed="true">ON</button>
+        </div>
+        <div class="setting">
+          <div><div class="label">Bahasa</div><span class="hint">Instruksi utama</span></div>
+          <div class="seg" id="langSeg">
+            <button type="button" data-lang="id">Indonesia</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div><div class="label">Batas sesi</div><span class="hint">Layar istirahat muncul</span></div>
+          <div class="seg" id="limitSeg">
+            <button type="button" data-limit="5">5m</button>
+            <button type="button" data-limit="10">10m</button>
+            <button type="button" data-limit="15">15m</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div><div class="label">Bintang</div><span class="hint" id="starNote">Tersimpan di perangkat ini</span></div>
+          <button class="mini-btn" id="resetBtn" type="button">Reset</button>
+        </div>
+        <button class="btn primary" id="settingsClose" type="button" style="width:100%;margin-top:14px">Selesai</button>
+      </div>
+    </div>
+  </div>
+</div>
+
+<script>
+'use strict';
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+const store = {
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }
+    catch (e) { return d; }
+  },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const params = new URLSearchParams(location.search);
+
+const state = {
+  sound: store.get('pb_sound', true) !== false,
+  lang: store.get('pb_lang', 'id') === 'en' ? 'en' : 'id',
+  limit: Number(store.get('pb_limit', 10)) || 10,
+  stars: Number(store.get('pb_stars', 0)) || 0,
+
+  round: 0,
+  beat: 0,
+  done: 0,
+  wrong: 0,
+  phase: 'idle',      // idle | listen | play | done
+  locked: true,
+  playing: false,
+  paused: false,
+  seconds: 0,
+  timer: null,
+  token: 0,
+  timers: [],
+  hintTimer: null,
+  voice: null
+};
+
+if (params.get('lang') === 'en') state.lang = 'en';
+if (params.get('lang') === 'id') state.lang = 'id';
+
+/* ---------- instruments ---------- */
+const PADS = [
+  { id: 'drum', color: '#ff6b8a',
+    name: { id: 'drum', en: 'drum' } },
+  { id: 'clap', color: '#ffc94d',
+    name: { id: 'tepuk', en: 'clap' } },
+  { id: 'bell', color: '#5aa9e6',
+    name: { id: 'lonceng', en: 'bell' } },
+  { id: 'tamb', color: '#b388ff',
+    name: { id: 'tamborin', en: 'tambourine' } }
+];
+
+const ICONS = [
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="30" rx="30" ry="12" fill="#ffe9ef" stroke="#c94b68" stroke-width="3"/>
+    <path d="M20 30 v34 c0 8 60 8 60 0 V30" fill="#ff8fa8" stroke="#c94b68" stroke-width="3"/>
+    <ellipse cx="50" cy="64" rx="30" ry="12" fill="#ff6b8a" stroke="#c94b68" stroke-width="3"/>
+    <path d="M30 30 l9 6 M70 30 l-9 6" stroke="#c94b68" stroke-width="3" stroke-linecap="round"/>
+    <path d="M40 18 l14 -8 M60 18 l-6 -10" stroke="#b07a3f" stroke-width="5" stroke-linecap="round"/>
+  </svg>`,
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <path id="clapHand" d="M22 60 C22 48 30 44 36 48 L38 32 C39 27 45 27 46 32
+        L44 48 L46 26 C47 21 53 21 54 26 L52 48 L55 28 C56 23 62 24 62 29 L59 50
+        L63 38 C64 33 70 35 69 40 L65 60 C63 74 53 80 43 78 C32 76 24 70 22 60 Z"
+        fill="#ffd166" stroke="#c9912f" stroke-width="3" stroke-linejoin="round"/>
+    </defs>
+    <use href="#clapHand" transform="translate(-17 0) rotate(-14 50 55)"/>
+    <use href="#clapHand" transform="translate(117 0) scale(-1 1) rotate(-14 50 55)"/>
+    <path d="M24 22 l-7 -9 M76 22 l7 -9 M50 16 v-8" stroke="#e0a12b" stroke-width="3"
+          stroke-linecap="round" opacity=".8"/>
+  </svg>`,
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 12 C46 12 43 15 43 19 V23 C34 27 30 36 30 48 L28 66 H72 L70 48
+             C70 36 66 27 57 23 V19 C57 15 54 12 50 12 Z"
+          fill="#ffe9a8" stroke="#c9912f" stroke-width="3" stroke-linejoin="round"/>
+    <rect x="25" y="66" width="50" height="9" rx="4.5" fill="#ffd166" stroke="#c9912f" stroke-width="3"/>
+    <path d="M50 12 v-6" stroke="#c9912f" stroke-width="4" stroke-linecap="round"/>
+    <circle cx="50" cy="82" r="7" fill="#5aa9e6" stroke="#2d6f9e" stroke-width="3"/>
+    <path d="M40 40 q10 -6 20 0" stroke="#fff6e6" stroke-width="3" fill="none" opacity=".7"/>
+  </svg>`,
+  `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <circle cx="50" cy="52" r="31" fill="#efe0ff" stroke="#8a5fc9" stroke-width="4"/>
+    <circle cx="50" cy="52" r="22" fill="none" stroke="#b388ff" stroke-width="3"/>
+    <g fill="#ffd166" stroke="#c9912f" stroke-width="1.6">
+      <circle cx="32" cy="42" r="4"/><circle cx="68" cy="42" r="4"/>
+      <circle cx="28" cy="60" r="4"/><circle cx="72" cy="60" r="4"/>
+      <circle cx="40" cy="74" r="4"/><circle cx="60" cy="74" r="4"/>
+    </g>
+    <path d="M50 21 v-9 M34 24 l-6 -8 M66 24 l6 -8" stroke="#8a5fc9" stroke-width="3" stroke-linecap="round"/>
+  </svg>`
+];
+
+const ROUNDS = [
+  { pattern: [0],
+    text: { id: 'Ketuk drum satu kali', en: 'Tap the drum once' },
+    say:  { id: 'Ketuk drum satu kali.', en: 'Tap the drum once.' } },
+  { pattern: [0, 0],
+    text: { id: 'Ketuk drum dua kali', en: 'Tap the drum two times' },
+    say:  { id: 'Ketuk drum dua kali.', en: 'Tap the drum two times.' } },
+  { pattern: [1, 1, 1],
+    text: { id: 'Tepuk tangan tiga kali', en: 'Clap three times' },
+    say:  { id: 'Tepuk tangan tiga kali.', en: 'Clap three times.' } },
+  { pattern: [0, 2],
+    text: { id: 'Drum, lalu lonceng', en: 'Drum, then bell' },
+    say:  { id: 'Drum, lalu lonceng. Tirukan.', en: 'Drum, then bell. Copy me.' } },
+  { pattern: [3, 2, 3],
+    text: { id: 'Tamborin, lonceng, tamborin', en: 'Tambourine, bell, tambourine' },
+    say:  { id: 'Tamborin, lonceng, tamborin. Tirukan.', en: 'Tambourine, bell, tambourine. Copy me.' } },
+  { pattern: [0, 1, 2, 3],
+    text: { id: 'Drum, tepuk, lonceng, tamborin', en: 'Drum, clap, bell, tambourine' },
+    say:  { id: 'Drum, tepuk, lonceng, tamborin. Tirukan semuanya.', en: 'Drum, clap, bell, tambourine. Copy them all.' } }
+];
+
+/* ---------- art ---------- */
+function putriDancer() {
+  return `<svg viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg" role="img">
+    <defs>
+      <linearGradient id="ppSkin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe6d2"/><stop offset="1" stop-color="#f7c4a6"/>
+      </linearGradient>
+      <linearGradient id="ppHair" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#b56a3c"/><stop offset="1" stop-color="#7a3f22"/>
+      </linearGradient>
+      <linearGradient id="ppDress" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffb3cd"/><stop offset="1" stop-color="#ff6f9c"/>
+      </linearGradient>
+      <linearGradient id="ppGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffe9a8"/><stop offset="1" stop-color="#ffc23d"/>
+      </linearGradient>
+    </defs>
+    <path d="M110 44 C74 44 60 76 64 118 C67 152 60 190 50 222 C64 232 78 216 86 190
+             C90 174 90 154 92 142 L92 210 C104 222 136 222 148 210 L148 142
+             C150 154 150 174 154 190 C162 216 176 232 190 222 C180 190 173 152 176 118
+             C180 76 166 44 110 44 Z" fill="url(#ppHair)"/>
+    <path d="M82 138 Q110 128 138 138 L166 300 Q110 318 54 300 Z"
+          fill="url(#ppDress)" stroke="#e0527d" stroke-width="2"/>
+    <path d="M82 138 Q110 128 138 138 L142 166 Q110 176 78 166 Z" fill="#fff" opacity=".4"/>
+    <path d="M76 188 Q110 198 144 188" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <circle cx="110" cy="194" r="5" fill="#fff6e6" stroke="#e0a12b" stroke-width="1.5"/>
+    <path d="M84 146 C70 158 64 176 70 190" stroke="#f7c4a6" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M136 146 C150 158 156 176 150 190" stroke="#f7c4a6" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="70" cy="192" r="7" fill="#f7c4a6"/>
+    <circle cx="150" cy="192" r="7" fill="#f7c4a6"/>
+    <rect x="102" y="120" width="16" height="16" rx="7" fill="#f2b796"/>
+    <ellipse cx="110" cy="92" rx="32" ry="35" fill="url(#ppSkin)"/>
+    <path d="M74 86 C74 58 90 46 110 46 C130 46 146 58 146 86
+             C140 72 130 64 118 68 C112 62 102 62 96 68 C86 64 80 74 74 86 Z" fill="url(#ppHair)"/>
+    <ellipse cx="98" cy="94" rx="6.2" ry="7.4" fill="#fff"/>
+    <ellipse cx="122" cy="94" rx="6.2" ry="7.4" fill="#fff"/>
+    <circle cx="98.5" cy="94.5" r="3.6" fill="#3b2a2a"/>
+    <circle cx="121.5" cy="94.5" r="3.6" fill="#3b2a2a"/>
+    <circle cx="100" cy="93" r="1.3" fill="#fff"/>
+    <circle cx="123" cy="93" r="1.3" fill="#fff"/>
+    <path d="M91 87 L88 83 M129 87 L132 83" stroke="#3b2a2a" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="84" cy="106" rx="6.5" ry="3.6" fill="#ff9ab8" opacity=".55"/>
+    <ellipse cx="136" cy="106" rx="6.5" ry="3.6" fill="#ff9ab8" opacity=".55"/>
+    <path d="M102 108 Q110 116 118 108" stroke="#b84a62" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <path d="M88 46 L94 26 L102 38 L110 20 L118 38 L126 26 L132 46 Z"
+          fill="url(#ppGold)" stroke="#e0a12b" stroke-width="2" stroke-linejoin="round"/>
+    <circle cx="110" cy="22" r="3.4" fill="#fff6e6" stroke="#e0a12b" stroke-width="1.4"/>
+    <ellipse cx="78" cy="306" rx="20" ry="9" fill="#7fd8ff" stroke="#3a9cc4" stroke-width="2"/>
+    <ellipse cx="142" cy="306" rx="20" ry="9" fill="#7fd8ff" stroke="#3a9cc4" stroke-width="2"/>
+    <circle cx="102" cy="128" r="2.6" fill="#fff6e6"/>
+    <circle cx="110" cy="131" r="3.2" fill="#fff6e6"/>
+    <circle cx="118" cy="128" r="2.6" fill="#fff6e6"/>
+  </svg>`;
+}
+
+function queenDancer() {
+  return `<svg viewBox="0 0 220 340" xmlns="http://www.w3.org/2000/svg" role="img">
+    <defs>
+      <linearGradient id="qqSkin" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#fff0e4"/><stop offset="1" stop-color="#f3d2bd"/>
+      </linearGradient>
+      <linearGradient id="qqHair" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#cfe6f5"/>
+      </linearGradient>
+      <linearGradient id="qqDress" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#d9f3ff"/><stop offset="1" stop-color="#74bce8"/>
+      </linearGradient>
+      <linearGradient id="qqCape" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#a9dcff" stop-opacity=".95"/><stop offset="1" stop-color="#5a9fd4" stop-opacity=".6"/>
+      </linearGradient>
+      <linearGradient id="qqGold" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#eafaff"/><stop offset="1" stop-color="#a8dcff"/>
+      </linearGradient>
+    </defs>
+    <path d="M70 120 C30 160 20 260 34 318 L186 318 C200 260 190 160 150 120 Z" fill="url(#qqCape)"/>
+    <path d="M110 42 C76 42 62 74 66 116 C69 150 62 188 52 220 C66 230 80 214 88 188
+             C92 172 92 152 94 140 L94 208 C106 220 138 220 150 208 L150 140
+             C152 152 152 172 156 188 C164 214 178 230 192 220 C182 188 175 150 178 116
+             C182 74 168 42 110 42 Z" fill="url(#qqHair)"/>
+    <path d="M84 136 Q110 126 136 136 L164 300 Q110 318 56 300 Z"
+          fill="url(#qqDress)" stroke="#5a9fd4" stroke-width="2.4"/>
+    <path d="M84 136 Q110 126 136 136 L140 164 Q110 174 80 164 Z" fill="#fff" opacity=".55"/>
+    <path d="M78 186 Q110 196 142 186" stroke="#ffd166" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M78 190 Q110 200 142 190" stroke="#eafaff" stroke-width="4" fill="none" stroke-linecap="round"/>
+    <g fill="#dff6ff" stroke="#8fc9ea" stroke-width="1.5">
+      <path d="M110 150 l6 12 -6 12 -6 -12z"/><circle cx="110" cy="188" r="4"/>
+    </g>
+    <path d="M86 144 C72 158 68 178 74 192" stroke="#f0cdb8" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <path d="M134 144 C148 158 152 178 146 192" stroke="#f0cdb8" stroke-width="9" fill="none" stroke-linecap="round"/>
+    <circle cx="74" cy="194" r="7" fill="#f3d2bd"/>
+    <circle cx="146" cy="194" r="7" fill="#f3d2bd"/>
+    <rect x="102" y="118" width="16" height="16" rx="7" fill="#e8bfa8"/>
+    <ellipse cx="110" cy="90" rx="32" ry="35" fill="url(#qqSkin)"/>
+    <path d="M76 84 C76 56 92 44 110 44 C128 44 144 56 144 84
+             C138 70 128 62 116 66 C110 60 100 60 94 66 C84 62 80 72 76 84 Z" fill="url(#qqHair)"/>
+    <ellipse cx="98" cy="92" rx="6.2" ry="7.4" fill="#fff"/>
+    <ellipse cx="122" cy="92" rx="6.2" ry="7.4" fill="#fff"/>
+    <circle cx="98.5" cy="92.5" r="3.6" fill="#2f4a5e"/>
+    <circle cx="121.5" cy="92.5" r="3.6" fill="#2f4a5e"/>
+    <circle cx="100" cy="91" r="1.3" fill="#fff"/>
+    <circle cx="123" cy="91" r="1.3" fill="#fff"/>
+    <path d="M91 85 L88 81 M129 85 L132 81" stroke="#2f4a5e" stroke-width="2.2" stroke-linecap="round"/>
+    <ellipse cx="84" cy="104" rx="6.5" ry="3.6" fill="#9fc7ea" opacity=".6"/>
+    <ellipse cx="136" cy="104" rx="6.5" ry="3.6" fill="#9fc7ea" opacity=".6"/>
+    <path d="M102 106 Q110 114 118 106" stroke="#a34a62" stroke-width="2.6" fill="none" stroke-linecap="round"/>
+    <g fill="url(#qqGold)" stroke="#7fb8dd" stroke-width="2" stroke-linejoin="round">
+      <path d="M88 44 L92 24 L102 34 L110 16 L118 34 L128 24 L132 44 Z"/>
+      <path d="M76 36 L72 18 L84 24 L86 36 Z"/>
+      <path d="M144 36 L148 18 L136 24 L134 36 Z"/>
+    </g>
+    <circle cx="110" cy="18" r="3" fill="#fff"/>
+    <ellipse cx="78" cy="304" rx="20" ry="9" fill="#a8dcff" stroke="#6fa8cc" stroke-width="2"/>
+    <ellipse cx="142" cy="304" rx="20" ry="9" fill="#a8dcff" stroke="#6fa8cc" stroke-width="2"/>
+  </svg>`;
+}
+
+function boniDancer() {
+  return `<svg viewBox="0 0 180 300" xmlns="http://www.w3.org/2000/svg" role="img">
+    <defs>
+      <linearGradient id="bbFur" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#f4f6fb"/><stop offset="1" stop-color="#cdd6e6"/>
+      </linearGradient>
+      <linearGradient id="bbShirt" x1="0" y1="0" x2="0" y2="1">
+        <stop offset="0" stop-color="#8fd6ff"/><stop offset="1" stop-color="#4aa8e0"/>
+      </linearGradient>
+    </defs>
+    <ellipse cx="58" cy="52" rx="18" ry="46" fill="url(#bbFur)" stroke="#9aa8bf" stroke-width="2"
+             transform="rotate(-12 58 52)"/>
+    <ellipse cx="122" cy="52" rx="18" ry="46" fill="url(#bbFur)" stroke="#9aa8bf" stroke-width="2"
+             transform="rotate(12 122 52)"/>
+    <ellipse cx="58" cy="56" rx="8" ry="30" fill="#ffc2d6" transform="rotate(-12 58 56)"/>
+    <ellipse cx="122" cy="56" rx="8" ry="30" fill="#ffc2d6" transform="rotate(12 122 56)"/>
+    <ellipse cx="90" cy="212" rx="52" ry="66" fill="url(#bbFur)" stroke="#9aa8bf" stroke-width="2"/>
+    <path d="M46 196 Q90 166 134 196 L142 246 Q90 268 38 246 Z" fill="url(#bbShirt)" stroke="#2d7fae" stroke-width="2"/>
+    <ellipse cx="90" cy="222" rx="28" ry="30" fill="#fff" opacity=".9"/>
+    <ellipse cx="52" cy="200" rx="15" ry="30" fill="url(#bbFur)" stroke="#9aa8bf" stroke-width="2"
+             transform="rotate(24 52 200)"/>
+    <ellipse cx="128" cy="184" rx="15" ry="30" fill="url(#bbFur)" stroke="#9aa8bf" stroke-width="2"
+             transform="rotate(-46 128 184)"/>
+    <ellipse cx="90" cy="122" rx="55" ry="52" fill="url(#bbFur)" stroke="#9aa8bf" stroke-width="2"/>
+    <ellipse cx="90" cy="140" rx="30" ry="24" fill="#fff" opacity=".7"/>
+    <ellipse cx="70" cy="118" rx="7" ry="9" fill="#fff"/>
+    <ellipse cx="110" cy="118" rx="7" ry="9" fill="#fff"/>
+    <circle cx="71" cy="119" r="4.2" fill="#33404f"/>
+    <circle cx="109" cy="119" r="4.2" fill="#33404f"/>
+    <circle cx="72.5" cy="117.5" r="1.5" fill="#fff"/>
+    <circle cx="110.5" cy="117.5" r="1.5" fill="#fff"/>
+    <path d="M62 108 q8 -6 16 0 M102 108 q8 -6 16 0" stroke="#8b98ad" stroke-width="2" fill="none" stroke-linecap="round"/>
+    <ellipse cx="56" cy="132" rx="8" ry="4.5" fill="#ffb3c8" opacity=".7"/>
+    <ellipse cx="124" cy="132" rx="8" ry="4.5" fill="#ffb3c8" opacity=".7"/>
+    <path d="M84 136 q6 8 12 0" stroke="#b05a72" stroke-width="3" fill="none" stroke-linecap="round"/>
+    <ellipse cx="90" cy="130" rx="5" ry="3.4" fill="#ff8fb8"/>
+    <path d="M58 142 l-18 4 M58 148 l-17 8 M122 142 l18 4 M122 148 l17 8"
+          stroke="#9aa8bf" stroke-width="1.8" stroke-linecap="round"/>
+    <ellipse cx="66" cy="276" rx="20" ry="12" fill="#fff" stroke="#9aa8bf" stroke-width="2"/>
+    <ellipse cx="114" cy="276" rx="20" ry="12" fill="#fff" stroke="#9aa8bf" stroke-width="2"/>
+    <path d="M72 270 q4 -5 9 0 M108 270 q4 -5 9 0" stroke="#c7d0e0" stroke-width="2" fill="none"/>
+  </svg>`;
+}
+
+/* ---------- audio ---------- */
+let AC = null;
+function audioCtx() {
+  if (!AC) { try { AC = new (window.AudioContext || window.webkitAudioContext)(); } catch (e) { AC = null; } }
+  if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+  return AC;
+}
+function blip(f1, f2, dur, type, vol, delay) {
+  if (!state.sound) return;
+  const ac = audioCtx(); if (!ac) return;
+  const t = ac.currentTime + (delay || 0);
+  const o = ac.createOscillator(), g = ac.createGain();
+  o.type = type || 'sine'; o.frequency.setValueAtTime(f1, t);
+  if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol || 0.1, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ac.destination); o.start(t); o.stop(t + dur + 0.03);
+}
+function noiseBurst(dur, vol, hp) {
+  if (!state.sound) return;
+  const ac = audioCtx(); if (!ac) return;
+  const n = Math.max(1, Math.floor(ac.sampleRate * dur));
+  const buf = ac.createBuffer(1, n, ac.sampleRate);
+  const d = buf.getChannelData(0);
+  for (let i = 0; i < n; i++) d[i] = (Math.random() * 2 - 1) * (1 - i / n);
+  const src = ac.createBufferSource(); src.buffer = buf;
+  const f = ac.createBiquadFilter(); f.type = 'highpass'; f.frequency.value = hp || 900;
+  const g = ac.createGain();
+  g.gain.setValueAtTime(vol || 0.12, ac.currentTime);
+  g.gain.exponentialRampToValueAtTime(0.0001, ac.currentTime + dur);
+  src.connect(f); f.connect(g); g.connect(ac.destination); src.start();
+}
+const sfx = {
+  drum() { blip(150, 55, 0.25, 'sine', 0.3); noiseBurst(0.05, 0.06, 260); },
+  clap() { noiseBurst(0.12, 0.22, 1100); blip(900, 500, 0.06, 'triangle', 0.05); },
+  bell() { blip(1320, 1320, 0.5, 'sine', 0.09); blip(1980, 1980, 0.4, 'sine', 0.04, 0.03); },
+  tamb() { noiseBurst(0.12, 0.13, 4200); blip(2300, 2600, 0.08, 'triangle', 0.05); },
+  correct() { [659, 784, 988].forEach((f, i) => blip(f, f, 0.16, 'sine', 0.09, i * 0.06)); },
+  wrong() { blip(240, 180, 0.18, 'sine', 0.06); },
+  win() { [523, 659, 784, 1047, 1319].forEach((f, i) => blip(f, f, 0.22, 'triangle', 0.09, i * 0.11)); }
+};
+function padSound(i) {
+  const id = PADS[i].id;
+  if (sfx[id]) sfx[id]();
+}
+
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = window.speechSynthesis.getVoices() || [];
+  const id = vs.find(v => /^id([-_]|$)/i.test(v.lang));
+  const en = vs.find(v => /^en([-_]|$)/i.test(v.lang));
+  state.voice = state.lang === 'en' ? (en || id) : (id || en);
+}
+function speak(text) {
+  if (!state.sound || !text || !('speechSynthesis' in window)) return;
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  const u = new SpeechSynthesisUtterance(text);
+  if (!state.voice) pickVoice();
+  if (state.voice) u.voice = state.voice;
+  u.lang = state.voice ? state.voice.lang : (state.lang === 'en' ? 'en-US' : 'id-ID');
+  u.rate = 0.88; u.pitch = 1.16; u.volume = 1;
+  try { window.speechSynthesis.speak(u); } catch (e) {}
+}
+function praise() {
+  const id = ['Hebat!', 'Pintar sekali!', 'Wah, bagus!', 'Yeay, benar!'];
+  const en = ['Great job!', 'Well done!', 'Awesome!', 'Yay!'];
+  return (state.lang === 'id' ? id : en)[Math.floor(Math.random() * 4)];
+}
+
+/* ---------- flow ---------- */
+const dancersEl = $('#dancers');
+const padsEl = $('#pads');
+const promptText = $('#promptText');
+const promptSub = $('#promptSub');
+const promptIcon = $('#promptIcon');
+const dotsEl = $('#dots');
+const pearlsEl = $('#pearls');
+const fx = $('#fx');
+
+const startOverlay = $('#startOverlay');
+const rewardOverlay = $('#rewardOverlay');
+const finaleOverlay = $('#finaleOverlay');
+const breakOverlay = $('#breakOverlay');
+const parentOverlay = $('#parentOverlay');
+
+function later(fn, ms) {
+  const id = setTimeout(fn, ms);
+  state.timers.push(id);
+  return id;
+}
+function clearTimers() {
+  state.timers.forEach(clearTimeout);
+  state.timers = [];
+  clearHint();
+}
+function paintGems() {
+  let html = '';
+  for (let i = 0; i < 6; i++) html += '<span class="pearl' + (i < state.done ? ' on' : '') + '"></span>';
+  pearlsEl.innerHTML = html;
+}
+function paintDots(total, done) {
+  let html = '';
+  for (let i = 0; i < total; i++) html += '<i class="' + (i < done ? 'on' : '') + '"></i>';
+  dotsEl.innerHTML = html;
+}
+function paintPadLabels() {
+  $$('.pad', padsEl).forEach((b, i) => {
+    const nm = $('.nm', b);
+    if (nm) nm.textContent = PADS[i].name[state.lang];
+  });
+}
+
+function buildPads() {
+  padsEl.innerHTML = '';
+  PADS.forEach((p, i) => {
+    const b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'pad';
+    b.dataset.pad = String(i);
+    b.style.setProperty('--c', p.color);
+    b.setAttribute('aria-label', (state.lang === 'id' ? 'Ketuk ' : 'Tap ') + p.name[state.lang]);
+    b.innerHTML = '<span class="ico">' + ICONS[i] + '</span><span class="nm">' + p.name[state.lang] + '</span>';
+    b.addEventListener('click', () => onPad(i));
+    padsEl.appendChild(b);
+  });
+}
+
+function flashPad(i, dur, withSound) {
+  const pad = $('.pad[data-pad="' + i + '"]', padsEl);
+  if (pad) {
+    pad.classList.add('lit');
+    setTimeout(() => pad.classList.remove('lit'), dur || 380);
+  }
+  if (withSound) padSound(i);
+  dancersEl.classList.remove('beat');
+  void dancersEl.offsetWidth;
+  dancersEl.classList.add('beat');
+  setTimeout(() => dancersEl.classList.remove('beat'), 400);
+}
+
+function clearHint() {
+  if (state.hintTimer) { clearTimeout(state.hintTimer); state.hintTimer = null; }
+  $$('.pad.hint', padsEl).forEach(p => p.classList.remove('hint'));
+}
+function hintNow() {
+  const def = ROUNDS[state.round];
+  const want = def.pattern[state.beat];
+  if (want == null) return;
+  const pad = $('.pad[data-pad="' + want + '"]', padsEl);
+  if (pad) pad.classList.add('hint');
+  speak((state.lang === 'id' ? 'Ketuk ' : 'Tap the ') + PADS[want].name[state.lang] + '.');
+}
+function armHint() {
+  clearHint();
+  if (!state.playing || state.phase !== 'play') return;
+  state.hintTimer = setTimeout(hintNow, 7000);
+}
+
+function showRound() {
+  clearTimers();
+  const def = ROUNDS[state.round];
+  state.token++;
+  state.beat = 0;
+  state.wrong = 0;
+  state.phase = 'listen';
+  state.locked = true;
+
+  promptText.textContent = state.lang === 'id' ? 'Dengarkan iramanya' : 'Listen to the rhythm';
+  promptSub.textContent = def.text[state.lang];
+  promptIcon.innerHTML = ICONS[def.pattern[0]];
+  paintDots(def.pattern.length, 0);
+  paintGems();
+  paintPadLabels();
+
+  later(() => playDemo(def, state.token), 750);
+}
+
+function playDemo(def, token) {
+  if (token !== state.token) return;
+  speak(state.lang === 'id' ? 'Dengarkan iramanya.' : 'Listen to the rhythm.');
+  def.pattern.forEach((p, i) => {
+    later(() => {
+      if (token !== state.token) return;
+      flashPad(p, 360, true);
+      paintDots(def.pattern.length, i + 1);
+    }, 650 + i * 650);
+  });
+  const total = 650 + (def.pattern.length - 1) * 650 + 820;
+  later(() => {
+    if (token !== state.token) return;
+    state.phase = 'play';
+    state.locked = false;
+    promptText.textContent = state.lang === 'id' ? 'Sekarang tirukan!' : 'Now copy me!';
+    paintDots(def.pattern.length, 0);
+    speak((state.lang === 'id' ? 'Sekarang kamu. ' : 'Your turn. ') + def.say[state.lang]);
+    if (state.round === 0) {
+      hintNow();
+    } else {
+      armHint();
+    }
+  }, total);
+}
+
+function replayDemo() {
+  if (!state.playing) return;
+  if (state.phase === 'listen') return;
+  if (state.phase === 'done') return;
+  const def = ROUNDS[state.round];
+  state.token++;
+  state.beat = 0;
+  state.wrong = 0;
+  state.phase = 'listen';
+  state.locked = true;
+  clearHint();
+  promptText.textContent = state.lang === 'id' ? 'Dengarkan lagi' : 'Listen again';
+  paintDots(def.pattern.length, 0);
+  later(() => playDemo(def, state.token), 500);
+}
+
+function onPad(i) {
+  if (!state.playing || state.paused || state.locked) return;
+  if (state.phase !== 'play') return;
+  const def = ROUNDS[state.round];
+  const want = def.pattern[state.beat];
+
+  if (i === want) {
+    clearHint();
+    flashPad(i, 320, true);
+    state.beat++;
+    paintDots(def.pattern.length, state.beat);
+    if (state.beat >= def.pattern.length) {
+      state.locked = true;
+      state.phase = 'done';
+      later(finishRound, 650);
+    } else {
+      armHint();
+    }
+  } else {
+    state.wrong++;
+    const pad = $('.pad[data-pad="' + i + '"]', padsEl);
+    if (pad) {
+      pad.classList.remove('wrong');
+      void pad.offsetWidth;
+      pad.classList.add('wrong');
+      setTimeout(() => pad.classList.remove('wrong'), 450);
+    }
+    sfx.wrong();
+    if (state.wrong === 2) {
+      speak(state.lang === 'id' ? 'Coba lagi, pelan-pelan.' : 'Try again, slowly.');
+    }
+  }
+}
+
+function finishRound() {
+  state.done++;
+  paintGems();
+  sfx.correct();
+  speak(praise() + ' ' + (state.lang === 'id' ? 'Iramanya benar!' : 'That is the right rhythm!'));
+  dancersEl.classList.add('beat');
+  setTimeout(() => dancersEl.classList.remove('beat'), 500);
+
+  later(() => {
+    if (state.round === 2) {
+      state.stars += 1;
+      store.set('pb_stars', state.stars);
+      rewardOverlay.classList.add('show');
+      sfx.win();
+      try { window.speechSynthesis.cancel(); } catch (e) {}
+      speak(state.lang === 'id' ? 'Setengah pesta sudah! Ayo lanjut.' : 'Half the party done! Let us keep dancing.');
+    } else if (state.round === 5) {
+      state.stars += 2;
+      store.set('pb_stars', state.stars);
+      showFinale();
+    } else {
+      state.round++;
+      showRound();
+    }
+  }, 1050);
+}
+
+function showFinale() {
+  state.playing = false;
+  state.locked = true;
+  state.phase = 'done';
+  clearTimers();
+  stopTimer();
+
+  $('#finaleCast').innerHTML = '<div class="dancer putri">' + putriDancer() + '</div>' +
+    '<div class="dancer queen">' + queenDancer() + '</div>' +
+    '<div class="dancer boni">' + boniDancer() + '</div>';
+  $('#finaleText').textContent = state.lang === 'id'
+    ? 'Kanaya menari hebat bersama Putri, Ratu Es, dan Boni. Hebat sekali!'
+    : 'You danced beautifully with the princess, the Ice Queen, and Boni. Wonderful!';
+
+  finaleOverlay.classList.add('show');
+  burstConfetti(46, finaleOverlay);
+  sfx.win();
+  speak(state.lang === 'id'
+    ? 'Yeay! Pesta dimulai. Terima kasih sudah menari, Kanaya!'
+    : 'Yay! The party is starting. Thank you for dancing!');
+}
+
+function burstConfetti(n, host) {
+  const parent = host || fx;
+  const colors = ['#ffd166', '#ff8fb8', '#b9a7ff', '#fff', '#ff5f7a', '#7fd8ff'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti' + (host ? ' finale-confetti' : '');
+    s.style.left = (6 + Math.random() * 88) + 'vw';
+    s.style.top = (6 + Math.random() * 32) + 'vh';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = (Math.random() * 0.4) + 's';
+    s.style.setProperty('--rx', (Math.random() * 480 - 240) + 'deg');
+    parent.appendChild(s);
+    setTimeout(() => s.remove(), 2700);
+  }
+}
+
+function startTimer() {
+  stopTimer();
+  state.timer = setInterval(() => {
+    if (!state.playing || state.paused || document.hidden) return;
+    state.seconds++;
+    if (state.seconds >= state.limit * 60) showBreak();
+  }, 1000);
+}
+function stopTimer() {
+  if (state.timer) clearInterval(state.timer);
+  state.timer = null;
+}
+function showBreak() {
+  state.paused = true;
+  breakOverlay.classList.add('show');
+  resumeHold.reset();
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  speak(state.lang === 'id'
+    ? 'Waktunya istirahat sebentar. Minum air, ya.'
+    : 'Time for a little break. Have some water.');
+}
+
+function startGame() {
+  audioCtx();
+  startOverlay.classList.remove('show');
+  rewardOverlay.classList.remove('show');
+  finaleOverlay.classList.remove('show');
+  breakOverlay.classList.remove('show');
+  parentOverlay.classList.remove('show');
+
+  clearTimers();
+  state.round = 0;
+  state.beat = 0;
+  state.done = 0;
+  state.wrong = 0;
+  state.phase = 'idle';
+  state.seconds = 0;
+  state.playing = true;
+  state.paused = false;
+  state.locked = true;
+
+  const demoR = Number(params.get('r') || 0);
+  if (demoR >= 1 && demoR <= 6) state.round = demoR - 1;
+
+  paintGems();
+  paintPadLabels();
+  startTimer();
+  speak(state.lang === 'id' ? 'Halo! Ayo menari bersama.' : 'Hi! Let us dance together.');
+  later(showRound, 900);
+}
+
+/* ---------- gate & settings ---------- */
+function holdButton(el, ms, onDone) {
+  let raf = 0, start = 0, done = false;
+  function reset() {
+    cancelAnimationFrame(raf);
+    if (!done) { el.style.setProperty('--p', 0); el.classList.remove('holding'); }
+  }
+  function step(t) {
+    if (!start) start = t;
+    const p = Math.min(1, (t - start) / ms);
+    el.style.setProperty('--p', p.toFixed(3));
+    if (p >= 1) { done = true; el.classList.remove('holding'); el.style.setProperty('--p', 1); onDone(); }
+    else raf = requestAnimationFrame(step);
+  }
+  function begin(e) {
+    if (e) e.preventDefault();
+    if (done) return;
+    start = 0; el.classList.add('holding'); cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(step);
+  }
+  el.addEventListener('pointerdown', begin);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, reset));
+  return {
+    reset() { done = false; start = 0; el.style.setProperty('--p', 0); el.classList.remove('holding'); cancelAnimationFrame(raf); }
+  };
+}
+
+function refreshSettingsUI() {
+  const st = $('#soundToggle');
+  st.textContent = state.sound ? 'ON' : 'OFF';
+  st.classList.toggle('on', state.sound);
+  st.setAttribute('aria-pressed', String(state.sound));
+  $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === state.lang));
+  $$('#limitSeg button').forEach(b => b.classList.toggle('on', Number(b.dataset.limit) === state.limit));
+  $('#starNote').textContent = 'Total ' + state.stars + ' bintang di perangkat ini';
+}
+function openGate() {
+  parentOverlay.classList.add('show');
+  state.paused = true;
+  $('#gateView').hidden = false;
+  $('#settingsView').hidden = true;
+  gateHold.reset();
+  refreshSettingsUI();
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+}
+function openSettings() {
+  $('#gateView').hidden = true;
+  $('#settingsView').hidden = false;
+  refreshSettingsUI();
+}
+function closeParent() {
+  parentOverlay.classList.remove('show');
+  state.paused = breakOverlay.classList.contains('show');
+  if (!state.playing) return;
+  if (state.phase === 'listen') {
+    showRound();
+  } else if (state.phase === 'play') {
+    armHint();
+  }
+}
+
+const gateHold = holdButton($('#gateHold'), 3000, openSettings);
+const resumeHold = holdButton($('#resumeHold'), 3000, () => {
+  breakOverlay.classList.remove('show');
+  state.paused = false;
+  state.seconds = 0;
+  speak(state.lang === 'id' ? 'Ayo lanjut menari!' : 'Let us dance again!');
+  if (!state.playing) return;
+  if (state.phase === 'listen') showRound();
+  else if (state.phase === 'play') armHint();
+});
+
+/* ---------- init ---------- */
+$('#startDancers').innerHTML = '<div class="dancer putri">' + putriDancer() + '</div>' +
+  '<div class="dancer queen">' + queenDancer() + '</div>' +
+  '<div class="dancer boni">' + boniDancer() + '</div>';
+dancersEl.innerHTML = '<div class="dancer putri">' + putriDancer() + '</div>' +
+  '<div class="dancer queen">' + queenDancer() + '</div>' +
+  '<div class="dancer boni">' + boniDancer() + '</div>';
+
+buildPads();
+paintGems();
+paintPadLabels();
+paintDots(1, 0);
+promptIcon.innerHTML = ICONS[0];
+
+$('#startBtn').addEventListener('click', startGame);
+$('#startParent').addEventListener('click', openGate);
+$('#parentBtn').addEventListener('click', openGate);
+$('#gateCancel').addEventListener('click', closeParent);
+$('#settingsClose').addEventListener('click', closeParent);
+
+$('#rewardNext').addEventListener('click', () => {
+  rewardOverlay.classList.remove('show');
+  state.round = 3;
+  showRound();
+});
+
+$('#replayBtn').addEventListener('click', () => {
+  startGame();
+});
+
+$('#repeatBtn').addEventListener('click', replayDemo);
+
+$('#soundBtn').addEventListener('click', () => {
+  state.sound = !state.sound;
+  store.set('pb_sound', state.sound);
+  $('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+  if (!state.sound) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+  else { audioCtx(); blip(700, 1000, 0.1, 'sine', 0.12); }
+});
+
+$('#soundToggle').addEventListener('click', () => {
+  state.sound = !state.sound;
+  store.set('pb_sound', state.sound);
+  $('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+  refreshSettingsUI();
+  if (state.sound) speak(state.lang === 'id' ? 'Suara dinyalakan.' : 'Sound is on.');
+});
+
+$('#langSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]');
+  if (!b) return;
+  state.lang = b.dataset.lang;
+  store.set('pb_lang', state.lang);
+  pickVoice();
+  refreshSettingsUI();
+  paintPadLabels();
+  if (state.playing) {
+    promptSub.textContent = ROUNDS[state.round].text[state.lang];
+  }
+  speak(state.lang === 'id' ? 'Bahasa Indonesia.' : 'English language.');
+});
+
+$('#limitSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-limit]');
+  if (!b) return;
+  state.limit = Number(b.dataset.limit);
+  store.set('pb_limit', state.limit);
+  state.seconds = 0;
+  refreshSettingsUI();
+});
+
+$('#resetBtn').addEventListener('click', () => {
+  state.stars = 0;
+  store.set('pb_stars', 0);
+  refreshSettingsUI();
+  $('#starNote').textContent = 'Bintang sudah direset';
+});
+
+$('#homeBtn').addEventListener('click', () => {
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) { try { window.speechSynthesis.cancel(); } catch (e) {} }
+});
+
+$('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+if ('speechSynthesis' in window) {
+  pickVoice();
+  window.speechSynthesis.onvoiceschanged = pickVoice;
+}
+refreshSettingsUI();
+window.__game = state;
+
+if (params.get('demo') === '1') {
+  setTimeout(startGame, 250);
+}
+</script>
+</body>
+</html>

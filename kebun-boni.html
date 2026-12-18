@@ -1,0 +1,1400 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#6fc9f5">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%90%B0%3C/text%3E%3C/svg%3E">
+<title>Kebun Kelinci Boni — Putri Kanaya</title>
+<style>
+  :root{
+    --sky:#6fc9f5; --deep:#2b7a4b; --leaf:#4fae5f; --soil:#8a5a3b;
+    --carrot:#ff9f43; --gold:#ffd166; --cream:#fff6e6; --ink:#24402a;
+    --pink:#ff8fb8;
+    --sz:clamp(66px,17vmin,104px);
+    --font:"Comic Sans MS","Segoe UI Rounded","Trebuchet MS",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%;margin:0;overflow:hidden;background:#4aa6d8;color:#fff;
+    font-family:var(--font);-webkit-user-select:none;user-select:none}
+  button{font-family:inherit}
+  a{color:inherit}
+
+  #app{position:fixed;inset:0;display:flex;flex-direction:column;overflow:hidden;isolation:isolate}
+
+  /* ---------- kebun ---------- */
+  .scene{position:absolute;inset:0;z-index:0;overflow:hidden;
+    background:linear-gradient(180deg,#5fc0f2 0%,#9fdcff 38%,#dff5ff 58%,#b8e88f 72%,#6fbf58 100%)}
+  .sun{position:absolute;top:19%;right:6%;width:70px;height:70px;border-radius:50%;
+    background:radial-gradient(circle at 40% 35%,#fff3b0,#ffd166 60%,#ffb703);
+    box-shadow:0 0 50px rgba(255,209,102,.85);animation:sunPulse 5s ease-in-out infinite}
+  @keyframes sunPulse{50%{transform:scale(1.06)}}
+  .cloud{position:absolute;background:#fff;border-radius:999px;opacity:.9;
+    filter:drop-shadow(0 8px 12px rgba(80,130,170,.2))}
+  .cloud::before,.cloud::after{content:"";position:absolute;background:#fff;border-radius:50%}
+  .cloud.a{top:11%;left:6%;width:98px;height:32px}
+  .cloud.a::before{width:44px;height:44px;left:12px;top:-20px}
+  .cloud.a::after{width:32px;height:32px;left:52px;top:-14px}
+  .cloud.b{top:20%;right:32%;width:74px;height:26px;opacity:.75;animation:cloudDrift 18s ease-in-out infinite alternate}
+  .cloud.b::before{width:34px;height:34px;left:10px;top:-16px}
+  .cloud.b::after{width:24px;height:24px;left:40px;top:-10px}
+  @keyframes cloudDrift{to{transform:translateX(20px)}}
+
+  .hills{position:absolute;left:-10%;right:-10%;bottom:16%;height:34%;
+    background:radial-gradient(60% 100% at 20% 100%,#8fd06a 0 60%,transparent 61%),
+      radial-gradient(65% 100% at 75% 100%,#7ac95e 0 60%,transparent 61%);
+    filter:blur(.2px)}
+  .fence{position:absolute;left:0;right:0;bottom:16%;height:14%;z-index:1;opacity:.95;
+    background:repeating-linear-gradient(90deg,#d9a86c 0 10px,transparent 10px 24px);
+    border:0;filter:drop-shadow(0 4px 6px rgba(80,50,20,.18))}
+  .fence::before,.fence::after{content:"";position:absolute;left:0;right:0;height:7px;
+    background:#b9834b;opacity:.95}
+  .fence::before{top:22%}
+  .fence::after{top:68%}
+
+  .soil{position:absolute;left:-5%;right:-5%;bottom:-6%;height:26%;
+    background:radial-gradient(120% 110% at 50% 0%,#a9714b 0%,#8a5a3b 55%,#6f4429 100%);
+    border-radius:50% 50% 0 0/30% 30% 0 0;
+    box-shadow:inset 0 10px 26px rgba(255,255,255,.12)}
+  .soil::before{content:"";position:absolute;inset:18% 8% 10%;
+    background:repeating-linear-gradient(180deg,rgba(60,30,10,.18) 0 2px,transparent 2px 34px);
+    border-radius:50%}
+  .tuft{position:absolute;bottom:25%;width:26px;height:22px;z-index:1;
+    background:radial-gradient(50% 100% at 50% 100%,#4fae5f 0 60%,transparent 61%);opacity:.9}
+  .tuft.a{left:8%}
+  .tuft.b{left:26%;transform:scale(.8)}
+  .tuft.c{right:10%}
+  .tuft.d{right:30%;transform:scale(.7)}
+
+  .petal{position:absolute;top:-12px;width:8px;height:8px;border-radius:50% 50% 50% 0;
+    background:#ffd1e3;opacity:.8;z-index:1;pointer-events:none;
+    animation:petalFall linear forwards}
+  @keyframes petalFall{to{transform:translateY(108vh) translateX(var(--dx,0)) rotate(260deg);opacity:.12}}
+
+  /* ---------- HUD ---------- */
+  .hud{position:relative;z-index:20;display:flex;align-items:center;gap:8px;
+    padding:calc(7px + env(safe-area-inset-top)) 12px 4px}
+  .hud-btn{width:44px;height:44px;flex:0 0 auto;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.4);background:rgba(255,255,255,.22);
+    backdrop-filter:blur(8px);color:#234;font-size:19px;display:grid;place-items:center;
+    text-decoration:none;transition:transform .12s;box-shadow:0 4px 12px rgba(30,80,40,.15)}
+  .hud-btn:active{transform:scale(.92)}
+  .hud-right{display:flex;gap:6px;margin-left:auto}
+  .crown{flex:1;display:flex;align-items:center;justify-content:center;gap:6px;
+    min-width:0;max-width:330px;margin:0 auto;padding:7px 11px;border-radius:999px;
+    background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.55);
+    box-shadow:0 4px 12px rgba(40,90,50,.12)}
+  .crown-ico{font-size:18px;display:grid;place-items:center}
+  .crown-ico svg{width:18px;height:18px;display:block}
+  .pearls{display:flex;gap:5px;flex-wrap:nowrap}
+  .pearl{width:11px;height:11px;border-radius:50%;background:rgba(255,255,255,.45);
+    box-shadow:inset 0 1px 2px rgba(0,0,0,.18);transition:.25s}
+  .pearl.on{background:radial-gradient(circle at 35% 30%,#ffe0b0,#ff9f43 55%,#e07a20);
+    box-shadow:0 0 9px rgba(255,159,67,.95)}
+
+  /* ---------- instruksi ---------- */
+  .prompt{position:relative;z-index:15;display:flex;align-items:center;gap:11px;
+    width:calc(100% - 24px);max-width:640px;margin:5px auto 0;padding:9px 11px;border-radius:24px;
+    background:rgba(255,255,255,.3);border:1px solid rgba(255,255,255,.55);
+    backdrop-filter:blur(10px);box-shadow:0 8px 22px rgba(40,90,50,.16)}
+  .prompt-icon{width:52px;height:52px;flex:0 0 auto;border-radius:17px;
+    background:linear-gradient(160deg,#fffdf3,#ffe9b8);color:#6b4100;
+    display:grid;place-items:center;font-size:29px;font-weight:900;
+    box-shadow:inset 0 -3px 0 rgba(0,0,0,.08)}
+  .prompt-icon .swatch{width:30px;height:30px;border-radius:50%;border:3px solid #fff;
+    box-shadow:0 2px 7px rgba(0,0,0,.2)}
+  .prompt-icon .mini{width:34px;height:34px;display:block}
+  .prompt-icon .mini.small{width:24px;height:24px}
+  .prompt-main{flex:1;min-width:0}
+  .prompt-text{font-size:clamp(17px,4.7vw,22px);font-weight:700;line-height:1.12;
+    color:#26402b;text-shadow:0 1px 0 rgba(255,255,255,.6)}
+  .dots{display:flex;gap:5px;margin-top:5px;height:8px}
+  .dots i{width:8px;height:8px;border-radius:50%;background:rgba(38,64,43,.22);transition:.2s}
+  .dots i.on{background:#ff9f43;box-shadow:0 0 8px #ff9f43}
+  .repeat{width:44px;height:44px;flex:0 0 auto;border-radius:50%;cursor:pointer;
+    border:1px solid rgba(255,255,255,.6);background:rgba(255,255,255,.35);
+    color:#26402b;display:grid;place-items:center}
+  .repeat svg{width:22px;height:22px;display:block}
+  .repeat:active{transform:scale(.92)}
+
+  /* ---------- area main ---------- */
+  .play{position:relative;z-index:10;flex:1;min-height:0}
+  .bunny{position:absolute;left:50%;bottom:-4px;transform:translateX(-50%);
+    width:clamp(150px,41vmin,220px);z-index:3;pointer-events:none;
+    filter:drop-shadow(0 14px 18px rgba(60,40,20,.3))}
+  .bunny svg{display:block;width:100%;height:auto;animation:bunnyBob 3.6s ease-in-out infinite}
+  @keyframes bunnyBob{50%{transform:translateY(-7px)}}
+
+  .obj{position:absolute;transform:translate(-50%,-50%);
+    width:calc(var(--sz) * var(--k,1));height:calc(var(--sz) * var(--k,1));
+    border:0;padding:0;background:none;cursor:pointer;display:grid;place-items:center;
+    touch-action:manipulation;animation:objIn .45s cubic-bezier(.2,1.5,.5,1) both;
+    animation-delay:var(--delay,0s)}
+  .obj.small{--k:.62}
+  .obj .inner{width:100%;height:100%;display:grid;place-items:center;
+    animation:bob var(--d,3s) ease-in-out infinite alternate;
+    filter:drop-shadow(0 9px 11px rgba(60,40,20,.22))}
+  .obj .inner svg{width:100%;height:100%;display:block;overflow:visible}
+  @keyframes bob{to{transform:translateY(-7px) rotate(1.5deg)}}
+  @keyframes objIn{from{opacity:0;transform:translate(-50%,-50%) scale(.35)}
+    to{opacity:1;transform:translate(-50%,-50%) scale(1)}}
+  .obj.pop{animation:popAway .5s ease forwards;pointer-events:none}
+  .obj.pop .inner{animation:none}
+  @keyframes popAway{0%{transform:translate(-50%,-50%) scale(1)}
+    38%{transform:translate(-50%,-50%) scale(1.28)}
+    100%{transform:translate(-50%,-50%) scale(0);opacity:0}}
+  .obj.nope{animation:nope .45s ease}
+  @keyframes nope{0%,100%{transform:translate(-50%,-50%)}
+    25%{transform:translate(-58%,-50%) rotate(-6deg)}
+    75%{transform:translate(-42%,-50%) rotate(6deg)}}
+  .obj.done:not(.pop){opacity:.3;transition:opacity .4s}
+  .halo{position:absolute;inset:-13%;border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,rgba(255,224,138,.8),rgba(255,224,138,0) 66%)}
+  .obj.hint .halo{opacity:1;animation:halo 1.05s ease-in-out infinite}
+  .obj.hint .inner{filter:drop-shadow(0 0 11px #ffe08a) drop-shadow(0 0 22px rgba(255,209,102,.85)) drop-shadow(0 9px 11px rgba(60,40,20,.22))}
+  @keyframes halo{50%{transform:scale(1.14);opacity:.75}}
+  .hand{position:absolute;left:50%;top:-58%;transform:translateX(-50%);z-index:4;
+    width:clamp(32px,8.5vmin,44px);height:clamp(32px,8.5vmin,44px);pointer-events:none;
+    animation:tapHand 1.15s ease-in-out infinite}
+  .hand svg{width:100%;height:100%;display:block;overflow:visible;
+    filter:drop-shadow(0 3px 4px rgba(0,0,0,.3))}
+  @keyframes tapHand{0%,100%{transform:translate(-50%,-12%)}
+    50%{transform:translate(-50%,22%)}}
+
+  .count-pop{position:absolute;left:50%;top:40%;transform:translate(-50%,-50%) scale(.6);
+    font-size:clamp(72px,18vmin,110px);font-weight:900;color:#fff;opacity:0;
+    text-shadow:0 6px 0 rgba(60,40,20,.18),0 0 30px rgba(255,209,102,.95);
+    pointer-events:none;z-index:6}
+  .count-pop.show{animation:countPop .75s ease-out}
+  @keyframes countPop{0%{opacity:0;transform:translate(-50%,-50%) scale(.5)}
+    22%{opacity:1;transform:translate(-50%,-50%) scale(1.14)}
+    68%{opacity:1;transform:translate(-50%,-60%) scale(1)}
+    100%{opacity:0;transform:translate(-50%,-85%) scale(.9)}}
+
+  /* ---------- overlay ---------- */
+  .overlay{position:fixed;inset:0;z-index:40;display:none;place-items:center;padding:20px;overflow:auto}
+  .overlay.show{display:grid}
+  .panel{position:relative;width:min(430px,100%);background:var(--cream);color:var(--ink);
+    border-radius:30px;padding:24px 22px;text-align:center;
+    box-shadow:0 30px 70px rgba(0,0,0,.4);animation:panelIn .3s cubic-bezier(.2,1.3,.4,1)}
+  @keyframes panelIn{from{transform:scale(.9) translateY(12px);opacity:0}}
+  .panel h2{margin:6px 0 4px;font-size:23px;line-height:1.15}
+  .panel p{margin:6px 0 14px;font-size:14.5px;line-height:1.5;color:#4c6350}
+  .btn{border:0;border-radius:999px;font-weight:800;cursor:pointer;text-decoration:none;
+    display:inline-flex;align-items:center;justify-content:center;transition:transform .1s}
+  .btn.primary{background:linear-gradient(180deg,#ffe08a,#ffc94d);color:#4a3200;
+    box-shadow:0 7px 0 #c99a24,0 14px 26px rgba(0,0,0,.2);
+    font-size:18px;padding:15px 28px;min-height:58px}
+  .btn.primary:active{transform:translateY(4px);box-shadow:0 3px 0 #c99a24}
+  .btn.ghost{background:transparent;color:#4c6350;border:2px solid #d9cdb4;
+    font-size:15px;padding:12px 22px;min-height:48px}
+  .btn.ghost:active{background:#efe4cd}
+  .btn-row{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
+
+  /* mulai */
+  #startOverlay{z-index:50;
+    background:radial-gradient(120% 80% at 50% 0%,#9fdcff 0%,#4aa6d8 55%,#2b7a4b 100%)}
+  #startOverlay::before{content:"";position:absolute;top:9%;right:11%;width:88px;height:88px;
+    border-radius:50%;background:radial-gradient(circle at 40% 35%,#fff3b0,#ffd166 60%,#ffb703);
+    box-shadow:0 0 60px rgba(255,209,102,.8)}
+  #startOverlay::after{content:"";position:absolute;left:-12%;right:-12%;bottom:-10%;height:36%;
+    background:radial-gradient(60% 100% at 35% 100%,#6fbf58,#4fae5f);
+    border-radius:50% 50% 0 0/40% 40% 0 0}
+  .start-card{position:relative;z-index:1;display:flex;flex-direction:column;align-items:center;text-align:center;
+    gap:9px;max-width:440px;width:100%;padding:8px}
+  .start-bunny{width:min(48vw,174px);filter:drop-shadow(0 16px 24px rgba(40,80,50,.3))}
+  .start-bunny svg{width:100%;height:auto;animation:bunnyBob 3.8s ease-in-out infinite}
+  .age{font-size:11px;letter-spacing:1.4px;font-weight:700;color:#fff7d6;
+    border:1px solid rgba(255,247,214,.65);padding:4px 10px;border-radius:999px;
+    background:rgba(43,122,75,.28)}
+  h1.title{font-size:clamp(25px,7.2vw,36px);margin:2px 0 0;line-height:1.08;
+    text-shadow:0 3px 0 rgba(40,80,50,.28)}
+  .sub{font-size:14px;opacity:.94;margin:0 0 6px;line-height:1.5;max-width:340px;
+    text-shadow:0 1px 0 rgba(40,80,50,.2)}
+  .link{background:none;border:0;color:rgba(255,255,255,.85);font-size:12.5px;
+    text-decoration:underline;cursor:pointer;padding:8px}
+  .start-note{font-size:11px;opacity:.7;margin-top:-2px}
+
+  /* hadiah */
+  #rewardOverlay{background:rgba(30,60,40,.7);backdrop-filter:blur(7px);z-index:45}
+  .star-big{font-size:62px;line-height:1;animation:starPop .6s cubic-bezier(.2,1.6,.4,1)}
+  @keyframes starPop{0%{transform:scale(.2) rotate(-25deg);opacity:0}
+    70%{transform:scale(1.15) rotate(6deg)}100%{transform:scale(1)}}
+
+  /* final */
+  #finaleOverlay{z-index:45;overflow:hidden;
+    background:radial-gradient(120% 80% at 50% 0%,#bdf0ff 0%,#6fc9f5 42%,#2b7a4b 100%)}
+  #finaleOverlay::after{content:"";position:absolute;left:0;right:0;bottom:0;height:42%;
+    background:radial-gradient(80% 60% at 50% 100%,rgba(255,255,255,.35),rgba(255,255,255,0) 72%);
+    z-index:0;pointer-events:none}
+  .finale-art{position:absolute;inset:0;display:flex;justify-content:center;align-items:flex-start;
+    padding-top:4vh;pointer-events:none}
+  .finale-art svg{position:relative;width:min(88vw,420px);height:auto;
+    filter:drop-shadow(0 16px 30px rgba(30,70,40,.3))}
+  .finale-card{position:relative;z-index:2;width:min(420px,100%);
+    background:rgba(255,255,255,.96);color:var(--ink);border-radius:30px;
+    padding:0 20px 22px;text-align:center;box-shadow:0 30px 70px rgba(20,50,30,.4)}
+  .finale-cast{display:flex;justify-content:center;align-items:flex-end;gap:6px;
+    height:112px;margin-top:-62px}
+  .finale-cast svg{height:106px;width:auto;filter:drop-shadow(0 8px 12px rgba(0,0,0,.2))}
+  .finale-cast .b{height:118px}
+  .finale-card h2{font-size:23px;margin:2px 0 2px}
+  .finale-card p{font-size:14px;color:#4c6350;margin:0 0 14px;line-height:1.45}
+
+  /* istirahat */
+  #breakOverlay{background:rgba(20,50,30,.8);backdrop-filter:blur(9px);z-index:60}
+  .break-icons{font-size:46px;letter-spacing:8px;margin-bottom:2px}
+
+  /* orang tua */
+  #parentOverlay{background:rgba(20,50,30,.86);backdrop-filter:blur(10px);z-index:80}
+  .hold{position:relative;width:100%;margin:12px 0 10px;padding:16px;border:0;
+    border-radius:18px;background:#2b7a4b;color:#fff;font-size:15px;font-weight:700;
+    cursor:pointer;min-height:60px}
+  .hold .ring{position:absolute;inset:-3px;border-radius:21px;padding:3px;
+    background:conic-gradient(#ffd166 calc(var(--p,0) * 360deg),rgba(255,255,255,.2) 0);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;pointer-events:none}
+  .setting{display:flex;align-items:center;justify-content:space-between;gap:10px;
+    padding:11px 0;border-bottom:1px dashed #e2d6bd;text-align:left}
+  .setting:last-of-type{border-bottom:0}
+  .setting .label{font-size:14px;font-weight:700;color:var(--ink)}
+  .setting .hint{display:block;font-size:11px;color:#7a8c8f;font-weight:400;margin-top:2px}
+  .seg{display:flex;gap:3px;background:#efe4cd;padding:4px;border-radius:999px}
+  .seg button{border:0;background:none;padding:7px 11px;border-radius:999px;
+    font-size:12.5px;font-weight:700;color:#7a6a4f;cursor:pointer}
+  .seg button.on{background:#fff;color:#06323c;box-shadow:0 2px 6px rgba(0,0,0,.12)}
+  .switch{border:0;border-radius:999px;padding:9px 16px;font-size:13px;font-weight:800;
+    background:#d9cdb4;color:#6b5a3d;cursor:pointer;min-width:64px}
+  .switch.on{background:#1d9e83;color:#fff}
+  .mini-btn{border:0;border-radius:999px;padding:9px 15px;font-size:12.5px;font-weight:700;
+    background:#f0d7d7;color:#a33d3d;cursor:pointer}
+
+  /* efek */
+  .confetti{position:fixed;width:10px;height:14px;border-radius:3px;z-index:90;
+    pointer-events:none;animation:fall 1.9s ease-in forwards}
+  .finale-confetti{position:absolute;z-index:1}
+  @keyframes fall{to{transform:translateY(72vh) rotate(var(--rx,200deg));opacity:0}}
+  .pearl-fly{position:fixed;width:16px;height:16px;border-radius:50%;z-index:95;
+    pointer-events:none;background:radial-gradient(circle at 34% 30%,#ffe0b0,#ff9f43 55%,#e07a20);
+    box-shadow:0 0 14px rgba(255,159,67,.95)}
+  .fx{position:fixed;inset:0;pointer-events:none;z-index:90}
+
+  @media (max-height:660px){
+    :root{--sz:clamp(58px,15vmin,88px)}
+    .prompt{padding:6px 10px;margin-top:2px}
+    .prompt-icon{width:44px;height:44px;font-size:24px}
+    .prompt-text{font-size:clamp(15px,4.2vw,19px)}
+    .bunny{width:clamp(118px,33vmin,168px)}
+  }
+  @media (orientation:landscape) and (max-height:540px){
+    .bunny{width:108px;bottom:-14px}
+    .hud-btn{width:38px;height:38px;font-size:16px}
+  }
+  @media (max-height:560px){
+    .start-bunny{width:104px}
+    h1.title{font-size:23px}
+    .sub{font-size:12px;max-width:430px;margin-bottom:2px}
+    .start-card{gap:4px;padding:2px}
+    .btn.primary{padding:11px 22px;min-height:48px;font-size:15px}
+    .start-note{display:none}
+  }
+  @media (prefers-reduced-motion:reduce){
+    .sun,.cloud,.bunny svg,.obj .inner{animation:none !important}
+    .obj{animation-duration:.01s}
+  }
+</style>
+</head>
+<body>
+<div id="app">
+
+  <div class="scene" aria-hidden="true">
+    <div class="sun"></div>
+    <div class="cloud a"></div>
+    <div class="cloud b"></div>
+    <div class="hills"></div>
+    <div class="fence"></div>
+    <div class="tuft a"></div><div class="tuft b"></div>
+    <div class="tuft c"></div><div class="tuft d"></div>
+    <div class="soil"></div>
+  </div>
+
+  <header class="hud">
+    <a class="hud-btn" id="homeBtn" href="index.html" aria-label="Kembali ke menu">⌂</a>
+    <div class="crown" aria-label="Panen yang dikumpulkan">
+      <span class="crown-ico" aria-hidden="true">
+        <svg viewBox="0 0 100 100"><path d="M34 34 L66 34 L54 90 Q50 96 46 90 Z" fill="#ff9f43" stroke="#e07a20" stroke-width="4"/><path d="M44 34 C36 20 42 12 50 8 C52 18 50 28 46 34Z" fill="#57b36b"/><path d="M52 34 C54 18 62 12 70 10 C68 22 62 30 56 35Z" fill="#6fd07a"/><path d="M50 34 C48 20 52 10 58 4 C60 16 56 28 52 34Z" fill="#4fae5f"/></svg>
+      </span>
+      <span class="pearls" id="pearls"></span>
+    </div>
+    <div class="hud-right">
+      <button class="hud-btn" id="soundBtn" type="button" aria-label="Nyalakan atau matikan suara">🔊</button>
+      <button class="hud-btn" id="parentBtn" type="button" aria-label="Menu orang tua">👤</button>
+    </div>
+  </header>
+
+  <div class="prompt" id="prompt">
+    <div class="prompt-icon" id="promptIcon" aria-hidden="true">1</div>
+    <div class="prompt-main">
+      <div class="prompt-text" id="promptText" aria-live="polite">Tanam 2 benih</div>
+      <div class="dots" id="dots" aria-hidden="true"></div>
+    </div>
+    <button class="repeat" id="repeatBtn" type="button" aria-label="Ulangi perintah">
+      <svg viewBox="0 0 24 24" aria-hidden="true">
+        <path d="M4 9.5v5h3.6L13 18V6L7.6 9.5H4z" fill="currentColor"/>
+        <path d="M16 8.6a4.6 4.6 0 0 1 0 6.8M18.4 6.2a7.8 7.8 0 0 1 0 11.6"
+              stroke="currentColor" stroke-width="1.9" fill="none" stroke-linecap="round"/>
+      </svg>
+    </button>
+  </div>
+
+  <main class="play" id="play">
+    <div class="objects" id="objects"></div>
+    <div class="bunny" id="bunny" aria-hidden="true"></div>
+    <div class="count-pop" id="countPop" aria-hidden="true"></div>
+  </main>
+
+  <div class="fx" id="fx" aria-hidden="true"></div>
+
+  <!-- MULAI -->
+  <div class="overlay show" id="startOverlay">
+    <div class="start-card">
+      <div class="start-bunny" id="startBunny" aria-hidden="true"></div>
+      <span class="age">PUTRI KANAYA · 3+</span>
+      <h1 class="title">Kebun Kelinci Boni</h1>
+      <p class="sub">Ayo bantu Boni menanam, menyiram, dan memetik.
+        Kebunnya jadi ramai!</p>
+      <button class="btn primary" id="startBtn" type="button" style="min-width:230px">▶ Mulai Bermain</button>
+      <button class="link" id="startParent" type="button">Untuk Orang Tua</button>
+      <div class="start-note">± 5 menit · tanpa iklan · bisa offline</div>
+    </div>
+  </div>
+
+  <!-- HADIAH -->
+  <div class="overlay" id="rewardOverlay">
+    <div class="panel">
+      <div class="star-big">⭐</div>
+      <h2>Bintang untuk Boni!</h2>
+      <p>Keranjang Boni mulai terisi. Ayo lanjut memanen!</p>
+      <button class="btn primary" id="rewardNext" type="button" style="width:100%">Lanjut ▶</button>
+    </div>
+  </div>
+
+  <!-- FINAL -->
+  <div class="overlay" id="finaleOverlay">
+    <div class="finale-art" id="finaleArt" aria-hidden="true"></div>
+    <div class="finale-card">
+      <div class="finale-cast" id="finaleCast" aria-hidden="true"></div>
+      <h2>Kebun Boni panen raya! 🥕</h2>
+      <p id="finaleText">Boni melompat senang. Kanaya hebat membantu!</p>
+      <div class="btn-row">
+        <button class="btn primary" id="replayBtn" type="button">Main Lagi</button>
+        <a class="btn ghost" href="index.html">Kembali</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- ISTIRAHAT -->
+  <div class="overlay" id="breakOverlay">
+    <div class="panel">
+      <div class="break-icons">💧 🤸‍♀️</div>
+      <h2>Waktunya istirahat</h2>
+      <p>Minum air, tarik napas, dan lompat kecil. Mata dan badan juga perlu istirahat.</p>
+      <button class="hold" id="resumeHold" type="button"><span class="ring"></span> Tahan untuk lanjut (orang tua)</button>
+      <a class="btn ghost" href="index.html" style="width:100%">Selesai</a>
+    </div>
+  </div>
+
+  <!-- ORANG TUA -->
+  <div class="overlay" id="parentOverlay">
+    <div class="panel">
+      <div id="gateView">
+        <h2>Khusus Orang Tua</h2>
+        <p>Tahan tombol di bawah selama 3 detik untuk membuka pengaturan.</p>
+        <button class="hold" id="gateHold" type="button"><span class="ring"></span> Tahan 3 detik</button>
+        <button class="btn ghost" id="gateCancel" type="button" style="width:100%">Batal</button>
+      </div>
+      <div id="settingsView" hidden>
+        <h2>Pengaturan</h2>
+        <div class="setting">
+          <div><div class="label">Suara</div><span class="hint">Narasi &amp; efek suara</span></div>
+          <button class="switch" id="soundToggle" type="button" aria-pressed="true">ON</button>
+        </div>
+        <div class="setting">
+          <div><div class="label">Bahasa</div><span class="hint">Instruksi utama</span></div>
+          <div class="seg" id="langSeg">
+            <button type="button" data-lang="id">Indonesia</button>
+            <button type="button" data-lang="en">English</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div><div class="label">Batas sesi</div><span class="hint">Layar istirahat muncul</span></div>
+          <div class="seg" id="limitSeg">
+            <button type="button" data-limit="5">5m</button>
+            <button type="button" data-limit="10">10m</button>
+            <button type="button" data-limit="15">15m</button>
+          </div>
+        </div>
+        <div class="setting">
+          <div><div class="label">Bintang</div><span class="hint" id="starNote">Tersimpan di perangkat ini</span></div>
+          <button class="mini-btn" id="resetBtn" type="button">Reset</button>
+        </div>
+        <button class="btn primary" id="settingsClose" type="button" style="width:100%;margin-top:14px">Selesai</button>
+      </div>
+    </div>
+  </div>
+
+</div>
+
+<script>
+'use strict';
+
+const $  = (s, r = document) => r.querySelector(s);
+const $$ = (s, r = document) => Array.from(r.querySelectorAll(s));
+
+const store = {
+  get(k, d) {
+    try { const v = localStorage.getItem(k); return v === null ? d : JSON.parse(v); }
+    catch (e) { return d; }
+  },
+  set(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} }
+};
+
+const params = new URLSearchParams(location.search);
+
+const state = {
+  sound: store.get('pb_sound', true) !== false,
+  lang: store.get('pb_lang', 'id') === 'en' ? 'en' : 'id',
+  limit: Number(store.get('pb_limit', 10)) || 10,
+  stars: Number(store.get('pb_stars', 0)) || 0,
+
+  round: 0,
+  pearls: 0,
+  done: 0,
+  target: 1,
+  current: null,
+  locked: true,
+  playing: false,
+  paused: false,
+
+  seconds: 0,
+  timer: null,
+  hint1: null,
+  hint2: null,
+  hintN: 0,
+  tutorialDone: false,
+  voice: null
+};
+
+if (params.get('lang') === 'en') state.lang = 'en';
+if (params.get('lang') === 'id') state.lang = 'id';
+
+const NUM = {
+  id: ['nol', 'satu', 'dua', 'tiga', 'empat', 'lima'],
+  en: ['zero', 'one', 'two', 'three', 'four', 'five']
+};
+
+const COLORS = {
+  merah: { hex: '#ff4d5e', id: 'merah', en: 'red' },
+  kuning: { hex: '#ffd166', id: 'kuning', en: 'yellow' },
+  pink: { hex: '#ff9ec7', id: 'pink', en: 'pink' }
+};
+
+const ROUNDS = [
+  { mode: 'count', kind: 'seed', target: 2,
+    text: { id: 'Tanam 2 benih', en: 'Plant 2 seeds' },
+    say:  { id: 'Tanam dua benih. Plant two seeds.', en: 'Plant two seeds.' } },
+
+  { mode: 'count', kind: 'sprout', target: 3,
+    text: { id: 'Siram 3 tunas', en: 'Water 3 sprouts' },
+    say:  { id: 'Siram tiga tunas. Water three sprouts.', en: 'Water three sprouts.' } },
+
+  { mode: 'color', color: 'merah', target: 3,
+    text: { id: 'Petik bunga merah', en: 'Pick the red flowers' },
+    say:  { id: 'Petik bunga merah. Red flowers.', en: 'Pick the red flowers.' } },
+
+  { mode: 'size', kind: 'carrot', size: 'big', target: 1,
+    text: { id: 'Petik wortel besar', en: 'Pick the big carrot' },
+    say:  { id: 'Petik wortel yang besar. Big carrot.', en: 'Pick the big carrot.' } },
+
+  { mode: 'color', color: 'kuning', target: 3,
+    text: { id: 'Petik bunga kuning', en: 'Pick the yellow flowers' },
+    say:  { id: 'Petik bunga kuning. Yellow flowers.', en: 'Pick the yellow flowers.' } },
+
+  { mode: 'count', kind: 'carrot', target: 3,
+    text: { id: 'Beri Boni 3 wortel', en: 'Give Boni 3 carrots' },
+    say:  { id: 'Beri Boni tiga wortel. Three carrots.', en: 'Give Boni three carrots.' } }
+];
+
+const SLOTS = [
+  [20, 12], [50, 8], [80, 14],
+  [12, 34], [36, 28], [64, 30], [88, 36],
+  [24, 54], [50, 50], [76, 56]
+];
+
+const play       = $('#play');
+const objects    = $('#objects');
+const pearlsEl   = $('#pearls');
+const promptText = $('#promptText');
+const promptIcon = $('#promptIcon');
+const dotsEl     = $('#dots');
+const countPop   = $('#countPop');
+const fx         = $('#fx');
+
+const startOverlay  = $('#startOverlay');
+const rewardOverlay = $('#rewardOverlay');
+const finaleOverlay = $('#finaleOverlay');
+const breakOverlay  = $('#breakOverlay');
+const parentOverlay = $('#parentOverlay');
+
+/* =========================================================
+   Seni SVG
+   ========================================================= */
+function bunnySVG() {
+  return `
+<svg viewBox="0 0 160 200" xmlns="http://www.w3.org/2000/svg" role="img">
+  <defs>
+    <radialGradient id="bFur" cx=".4" cy=".3" r=".9">
+      <stop offset="0" stop-color="#ffffff"/><stop offset="1" stop-color="#ece5da"/>
+    </radialGradient>
+  </defs>
+  <ellipse cx="62" cy="46" rx="13" ry="34" fill="url(#bFur)" stroke="#ddd5c8" stroke-width="2" transform="rotate(-9 62 46)"/>
+  <ellipse cx="98" cy="46" rx="13" ry="34" fill="url(#bFur)" stroke="#ddd5c8" stroke-width="2" transform="rotate(9 98 46)"/>
+  <ellipse cx="62" cy="48" rx="6" ry="22" fill="#ffc2d6" transform="rotate(-9 62 48)"/>
+  <ellipse cx="98" cy="48" rx="6" ry="22" fill="#ffc2d6" transform="rotate(9 98 48)"/>
+  <ellipse cx="80" cy="146" rx="42" ry="46" fill="url(#bFur)" stroke="#ddd5c8" stroke-width="2"/>
+  <path d="M52 132 Q80 120 108 132 L112 188 Q80 198 48 188 Z" fill="#5aa9e6"/>
+  <path d="M64 126 L70 142 M96 126 L90 142" stroke="#3f86bd" stroke-width="5" stroke-linecap="round"/>
+  <rect x="68" y="152" width="24" height="18" rx="6" fill="#7cc0f0"/>
+  <circle cx="80" cy="88" r="35" fill="url(#bFur)" stroke="#ddd5c8" stroke-width="2"/>
+  <circle cx="68" cy="86" r="4.2" fill="#2b2b2b"/><circle cx="92" cy="86" r="4.2" fill="#2b2b2b"/>
+  <circle cx="69.5" cy="84.4" r="1.4" fill="#fff"/><circle cx="93.5" cy="84.4" r="1.4" fill="#fff"/>
+  <path d="M76 96 L84 96 L80 101 Z" fill="#ff8fb8"/>
+  <path d="M80 101 L80 105 M80 105 Q74 110 70 106 M80 105 Q86 110 90 106"
+        stroke="#c98a9a" stroke-width="2" fill="none" stroke-linecap="round"/>
+  <circle cx="60" cy="98" r="5" fill="#ffc2d6" opacity=".6"/>
+  <circle cx="100" cy="98" r="5" fill="#ffc2d6" opacity=".6"/>
+  <ellipse cx="40" cy="150" rx="10" ry="16" fill="url(#bFur)" transform="rotate(18 40 150)"/>
+  <ellipse cx="120" cy="150" rx="10" ry="16" fill="url(#bFur)" transform="rotate(-18 120 150)"/>
+  <ellipse cx="60" cy="190" rx="16" ry="8" fill="#f7f2ea"/>
+  <ellipse cx="100" cy="190" rx="16" ry="8" fill="#f7f2ea"/>
+</svg>`;
+}
+
+function seedSVG() {
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <ellipse cx="50" cy="58" rx="24" ry="30" fill="#9a6238" stroke="#6f4429" stroke-width="3"
+      transform="rotate(-12 50 58)"/>
+    <ellipse cx="42" cy="46" rx="7" ry="10" fill="#c98a5a" opacity=".7"/>
+    <path d="M50 28 C48 18 54 12 64 10 C65 20 60 27 50 28Z" fill="#57b36b" stroke="#3f8f50" stroke-width="2"/>
+  </svg>`;
+}
+
+function sproutSVG() {
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 92 C48 70 48 52 50 36" stroke="#3f8f50" stroke-width="7" fill="none" stroke-linecap="round"/>
+    <path d="M50 58 C34 58 22 48 20 32 C38 30 50 40 50 58Z" fill="#6fd07a" stroke="#3f8f50" stroke-width="2.5" stroke-linejoin="round"/>
+    <path d="M50 46 C66 46 78 36 80 20 C62 18 50 28 50 46Z" fill="#57b36b" stroke="#3f8f50" stroke-width="2.5" stroke-linejoin="round"/>
+    <ellipse cx="50" cy="92" rx="20" ry="5" fill="#8a5a3b" opacity=".4"/>
+  </svg>`;
+}
+
+function carrotSVG() {
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M34 34 L66 34 L54 90 Q50 96 46 90 Z" fill="#ff9f43" stroke="#e07a20" stroke-width="3" stroke-linejoin="round"/>
+    <path d="M40 44 Q50 50 60 44 M44 58 Q50 62 56 58 M47 72 Q50 75 53 72"
+      stroke="#ffd0a0" stroke-width="2.5" fill="none" stroke-linecap="round" opacity=".8"/>
+    <path d="M44 34 C36 20 42 12 50 8 C52 18 50 28 46 34Z" fill="#57b36b" stroke="#3f8f50" stroke-width="2"/>
+    <path d="M52 34 C54 18 62 12 70 10 C68 22 62 30 56 35Z" fill="#6fd07a" stroke="#3f8f50" stroke-width="2"/>
+    <path d="M50 34 C48 20 52 10 58 4 C60 16 56 28 52 34Z" fill="#4fae5f" stroke="#3f8f50" stroke-width="1.5" opacity=".9"/>
+  </svg>`;
+}
+
+function flowerSVG(color) {
+  const c = color || '#ff5f7a';
+  let petals = '';
+  for (let i = 0; i < 6; i++) {
+    const a = (i * 60) * Math.PI / 180;
+    const x = 50 + Math.cos(a) * 19;
+    const y = 46 + Math.sin(a) * 19;
+    petals += `<circle cx="${x.toFixed(1)}" cy="${y.toFixed(1)}" r="14" fill="${c}" stroke="#fff" stroke-opacity=".55" stroke-width="2"/>`;
+  }
+  return `<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+    <path d="M50 62 C50 76 50 86 50 94" stroke="#3f8f50" stroke-width="6" fill="none" stroke-linecap="round"/>
+    <path d="M50 80 C38 80 30 74 28 64 C40 62 48 68 50 80Z" fill="#57b36b" stroke="#3f8f50" stroke-width="2"/>
+    ${petals}
+    <circle cx="50" cy="46" r="12" fill="#ffd166" stroke="#e0a12b" stroke-width="2.5"/>
+    <circle cx="46" cy="42" r="3" fill="#fff" opacity=".6"/>
+  </svg>`;
+}
+
+function basketSVG() {
+  return `<svg viewBox="0 0 170 130" xmlns="http://www.w3.org/2000/svg">
+    <path d="M40 20 C60 -6 110 -6 130 20" fill="none" stroke="#8a5a2b" stroke-width="7" stroke-linecap="round"/>
+    <path d="M18 52 H152 L140 120 Q85 130 30 120 Z" fill="#c98a4b" stroke="#8a5a2b" stroke-width="3"/>
+    <path d="M26 70 H144 M30 90 H140" stroke="#a9714b" stroke-width="4"/>
+    <g>
+      <path d="M52 30 L78 30 L72 58 Q65 62 58 58 Z" fill="#ff9f43" stroke="#e07a20" stroke-width="2"/>
+      <path d="M92 26 L118 26 L112 56 Q105 60 98 56 Z" fill="#ff9f43" stroke="#e07a20" stroke-width="2"/>
+      <path d="M72 34 L96 34 L92 60 Q84 64 76 60 Z" fill="#ffb347" stroke="#e07a20" stroke-width="2"/>
+      <path d="M56 30 L50 16 M66 30 L66 14 M76 30 L82 16 M96 26 L90 12 M106 26 L106 10 M116 26 L122 12"
+        stroke="#4fae5f" stroke-width="4" stroke-linecap="round"/>
+    </g>
+  </svg>`;
+}
+
+function rainbowSVG() {
+  return `<svg viewBox="0 0 420 230" xmlns="http://www.w3.org/2000/svg" role="img">
+    <g fill="none" stroke-linecap="round">
+      <path d="M30 220 A180 180 0 0 1 390 220" stroke="#ff8fb8" stroke-width="18"/>
+      <path d="M52 220 A158 158 0 0 1 368 220" stroke="#ffd166" stroke-width="18"/>
+      <path d="M74 220 A136 136 0 0 1 346 220" stroke="#6fd07a" stroke-width="18"/>
+      <path d="M96 220 A114 114 0 0 1 324 220" stroke="#6fc9f5" stroke-width="18"/>
+    </g>
+    <g fill="#fff" opacity=".95">
+      <ellipse cx="42" cy="212" rx="40" ry="18"/>
+      <ellipse cx="378" cy="212" rx="40" ry="18"/>
+      <circle cx="26" cy="200" r="16"/><circle cx="58" cy="200" r="16"/>
+      <circle cx="362" cy="200" r="16"/><circle cx="394" cy="200" r="16"/>
+    </g>
+  </svg>`;
+}
+
+/* =========================================================
+   Audio & suara
+   ========================================================= */
+let AC = null;
+function audioCtx() {
+  if (!AC) {
+    try { AC = new (window.AudioContext || window.webkitAudioContext)(); }
+    catch (e) { AC = null; }
+  }
+  if (AC && AC.state === 'suspended') { try { AC.resume(); } catch (e) {} }
+  return AC;
+}
+
+function blip(f1, f2, dur, type, vol, delay) {
+  if (!state.sound) return;
+  const ac = audioCtx();
+  if (!ac) return;
+  const t = ac.currentTime + (delay || 0);
+  const o = ac.createOscillator();
+  const g = ac.createGain();
+  o.type = type || 'sine';
+  o.frequency.setValueAtTime(f1, t);
+  if (f2 && f2 !== f1) o.frequency.exponentialRampToValueAtTime(f2, t + dur);
+  g.gain.setValueAtTime(0.0001, t);
+  g.gain.linearRampToValueAtTime(vol || 0.1, t + 0.012);
+  g.gain.exponentialRampToValueAtTime(0.0001, t + dur);
+  o.connect(g).connect(ac.destination);
+  o.start(t);
+  o.stop(t + dur + 0.03);
+}
+
+const sfx = {
+  pop()     { blip(500, 900, 0.1, 'triangle', 0.15); },
+  correct() { [523, 659, 784].forEach((f, i) => blip(f, f, 0.16, 'sine', 0.09, i * 0.06)); },
+  wrong()   { blip(240, 175, 0.2, 'sine', 0.07); },
+  harvest() { blip(900, 1300, 0.15, 'sine', 0.08); },
+  win()     { [523, 659, 784, 1047, 1319].forEach((f, i) => blip(f, f, 0.22, 'triangle', 0.09, i * 0.11)); }
+};
+
+function pickVoice() {
+  if (!('speechSynthesis' in window)) return;
+  const vs = window.speechSynthesis.getVoices() || [];
+  const id = vs.find(v => /^id([-_]|$)/i.test(v.lang));
+  const en = vs.find(v => /^en([-_]|$)/i.test(v.lang));
+  state.voice = state.lang === 'en' ? (en || id) : (id || en);
+}
+
+function speak(text, delay) {
+  if (!state.sound || !text || !('speechSynthesis' in window)) return;
+  const run = () => {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+    const u = new SpeechSynthesisUtterance(text);
+    if (!state.voice) pickVoice();
+    if (state.voice) u.voice = state.voice;
+    u.lang = state.voice ? state.voice.lang : (state.lang === 'en' ? 'en-US' : 'id-ID');
+    u.rate = 0.88;
+    u.pitch = 1.16;
+    u.volume = 1;
+    try { window.speechSynthesis.speak(u); } catch (e) {}
+  };
+  if (delay) setTimeout(run, delay); else run();
+}
+
+function speakPrompt(def, again) {
+  if (!def) return;
+  const base = def.say[state.lang];
+  speak(again ? (state.lang === 'id' ? 'Sekali lagi. ' : 'One more time. ') + base : base);
+}
+
+function speakNumber(n) {
+  const w = (NUM[state.lang] || NUM.id)[n];
+  if (w) speak(w);
+}
+
+function praise() {
+  const id = ['Hebat!', 'Pintar sekali!', 'Wah, bagus!', 'Yeay, benar!'];
+  const en = ['Great job!', 'Well done!', 'Awesome!', 'Yay!'];
+  const arr = state.lang === 'id' ? id : en;
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+/* =========================================================
+   Objek
+   ========================================================= */
+function shuffled(arr) {
+  const a = arr.slice();
+  for (let i = a.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [a[i], a[j]] = [a[j], a[i]];
+  }
+  return a;
+}
+
+function takeSlots(n) {
+  const landscape = window.innerWidth > window.innerHeight && window.innerHeight < 540;
+  const pool = landscape
+    ? [[14, 8], [40, 4], [66, 8], [88, 14], [22, 26], [52, 22], [78, 28]]
+    : SLOTS;
+  return shuffled(pool).slice(0, n);
+}
+
+function makeObj(kind, opt) {
+  const b = document.createElement('button');
+  b.type = 'button';
+  b.className = 'obj ' + kind;
+  b.style.left = opt.x + '%';
+  b.style.top = opt.y + '%';
+  b.style.setProperty('--delay', (opt.delay || 0) + 's');
+  b.style.setProperty('--d', (2.6 + Math.random() * 1.7).toFixed(2) + 's');
+  if (opt.size === 'small') b.classList.add('small');
+  b.dataset.correct = opt.correct ? '1' : '0';
+
+  let art = '', label = '';
+  if (kind === 'seed') { art = seedSVG(); label = 'Benih'; }
+  else if (kind === 'sprout') { art = sproutSVG(); label = 'Tunas'; }
+  else if (kind === 'carrot') { art = carrotSVG(); label = 'Wortel'; }
+  else { art = flowerSVG(opt.color); label = 'Bunga'; }
+
+  b.setAttribute('aria-label', label);
+  b.innerHTML = '<span class="halo"></span><span class="inner">' + art + '</span>';
+  b.addEventListener('pointerdown', onObjectTap);
+  return b;
+}
+
+function spawnCount(def) {
+  const n = Math.min(6, def.target + 2);
+  if (state.round === 0) {
+    const fixed = [[44, 44], [68, 40], [16, 18], [84, 20]];
+    fixed.slice(0, n).forEach((s, i) => {
+      objects.appendChild(makeObj(def.kind, {
+        x: s[0], y: s[1], correct: true, delay: i * 0.05
+      }));
+    });
+    return;
+  }
+  takeSlots(n).forEach((s, i) => {
+    objects.appendChild(makeObj(def.kind, { x: s[0], y: s[1], correct: true, delay: i * 0.05 }));
+  });
+}
+
+function spawnColor(def) {
+  const base = COLORS[def.color];
+  const others = Object.keys(COLORS).filter(c => c !== def.color);
+  const specs = [];
+  for (let i = 0; i < def.target; i++) specs.push({ correct: true, color: base.hex });
+  specs.push({ correct: false, color: COLORS[others[0]].hex });
+  specs.push({ correct: false, color: COLORS[others[1]].hex });
+  specs.push({ correct: false, color: COLORS[others[Math.random() < 0.5 ? 0 : 1]].hex });
+
+  const slots = takeSlots(specs.length);
+  shuffled(specs).forEach((sp, i) => {
+    objects.appendChild(makeObj('flower', {
+      x: slots[i][0], y: slots[i][1], color: sp.color, correct: sp.correct, delay: i * 0.05
+    }));
+  });
+}
+
+function spawnSize(def) {
+  const specs = [{ correct: true, size: def.size }];
+  for (let i = 0; i < 3; i++) specs.push({ correct: false, size: def.size === 'big' ? 'small' : 'big' });
+  const slots = takeSlots(4);
+  shuffled(specs).forEach((sp, i) => {
+    objects.appendChild(makeObj('carrot', {
+      x: slots[i][0], y: slots[i][1], size: sp.size, correct: sp.correct, delay: i * 0.05
+    }));
+  });
+}
+
+/* =========================================================
+   Alur ronde
+   ========================================================= */
+function paintPrompt(def) {
+  promptText.textContent = def.text[state.lang];
+
+  if (def.mode === 'count') {
+    promptIcon.className = 'prompt-icon';
+    promptIcon.innerHTML = '<span>' + def.target + '</span>';
+  } else if (def.mode === 'color') {
+    promptIcon.className = 'prompt-icon';
+    promptIcon.innerHTML = '<span class="swatch" style="background:' + COLORS[def.color].hex + '"></span>';
+  } else {
+    promptIcon.className = 'prompt-icon';
+    promptIcon.innerHTML = '<span class="mini ' + def.size + '">' + carrotSVG() + '</span>';
+  }
+}
+
+function paintDots(target, done) {
+  let html = '';
+  for (let i = 0; i < target; i++) html += '<i class="' + (i < done ? 'on' : '') + '"></i>';
+  dotsEl.innerHTML = html;
+}
+
+function showRound() {
+  clearTimers();
+  clearHint();
+
+  const def = ROUNDS[state.round];
+  state.current = def;
+  state.done = 0;
+  state.target = def.target;
+  state.hintN = 0;
+  state.locked = false;
+
+  objects.innerHTML = '';
+  paintPrompt(def);
+  paintDots(def.target, 0);
+
+  if (def.mode === 'count') spawnCount(def);
+  else if (def.mode === 'color') spawnColor(def);
+  else spawnSize(def);
+
+  speakPrompt(def);
+  armHint();
+
+  if (state.round === 0 && !state.tutorialDone) {
+    setTimeout(() => {
+      if (state.locked || !state.playing || state.done > 0) return;
+      const el = $('.obj[data-correct="1"]', objects);
+      if (el && !el.querySelector('.hand')) {
+        const hand = document.createElement('span');
+        hand.className = 'hand';
+        hand.innerHTML = '<svg viewBox="0 0 48 48" aria-hidden="true">' +
+          '<path d="M8 10 L24 26 L40 10" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M8 10 L24 26 L40 10" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round" stroke-linejoin="round"/>' +
+          '<path d="M8 25 L24 41 L40 25" fill="none" stroke="#fff" stroke-width="11" stroke-linecap="round" stroke-linejoin="round" opacity=".95"/>' +
+          '<path d="M8 25 L24 41 L40 25" fill="none" stroke="#ffd166" stroke-width="6" stroke-linecap="round" stroke-linejoin="round" opacity=".85"/>' +
+          '</svg>';
+        el.appendChild(hand);
+      }
+    }, 1100);
+  }
+}
+
+function onObjectTap(e) {
+  e.preventDefault();
+  const el = e.currentTarget;
+
+  if (!state.playing || state.paused || state.locked) return;
+  if (el.classList.contains('used') || el.classList.contains('pop')) return;
+
+  audioCtx();
+
+  if (el.dataset.correct === '1') {
+    el.classList.add('used');
+    el.classList.add('pop');
+    state.done++;
+    state.tutorialDone = true;
+    $$('.hand', objects).forEach(h => h.remove());
+
+    sfx.pop();
+    showCount(state.done);
+    speakNumber(state.done);
+    paintDots(state.target, state.done);
+    clearHint();
+
+    if (state.done >= state.target) completeRound();
+    else armHint();
+  } else {
+    sfx.wrong();
+    el.classList.add('nope');
+    setTimeout(() => el.classList.remove('nope'), 480);
+    state.hintN++;
+    if (state.hintN >= 2) {
+      showHint();
+      speakPrompt(state.current, true);
+    }
+  }
+}
+
+function completeRound() {
+  state.locked = true;
+  clearTimers();
+
+  sfx.correct();
+  speak(praise());
+  addHarvest(state.round);
+  burstConfetti(14);
+
+  $$('.obj', objects).forEach(o => o.classList.add('done'));
+  setTimeout(advance, 1600);
+}
+
+function advance() {
+  if (!state.playing) return;
+
+  if (state.round === 2) {
+    state.stars += 1;
+    store.set('pb_stars', state.stars);
+    rewardOverlay.classList.add('show');
+    return;
+  }
+
+  if (state.round === ROUNDS.length - 1) {
+    showFinale();
+    return;
+  }
+
+  state.round++;
+  showRound();
+}
+
+function clearHint() {
+  $$('.obj.hint', objects).forEach(el => el.classList.remove('hint'));
+  play.classList.remove('hint-strong');
+}
+
+function showHint() {
+  $$('.obj[data-correct="1"]:not(.used)', objects).forEach(el => el.classList.add('hint'));
+}
+
+function armHint() {
+  clearTimeout(state.hint1);
+  clearTimeout(state.hint2);
+  state.hint1 = setTimeout(() => {
+    if (state.locked || !state.playing || state.paused) return;
+    showHint();
+    speakPrompt(state.current, true);
+  }, 7000);
+  state.hint2 = setTimeout(() => {
+    if (state.locked || !state.playing || state.paused) return;
+    showHint();
+    play.classList.add('hint-strong');
+  }, 14000);
+}
+
+function clearTimers() {
+  clearTimeout(state.hint1);
+  clearTimeout(state.hint2);
+  state.hint1 = null;
+  state.hint2 = null;
+}
+
+function showCount(n) {
+  countPop.textContent = n;
+  countPop.classList.remove('show');
+  void countPop.offsetWidth;
+  countPop.classList.add('show');
+}
+
+/* =========================================================
+   Panen & hadiah
+   ========================================================= */
+function paintCrown() {
+  let html = '';
+  for (let i = 0; i < 6; i++) html += '<span class="pearl' + (i < state.pearls ? ' on' : '') + '"></span>';
+  pearlsEl.innerHTML = html;
+}
+
+function addHarvest(index) {
+  state.pearls = index + 1;
+  flyHarvest(index);
+  sfx.harvest();
+}
+
+function flyHarvest(index) {
+  const target = pearlsEl.children[index];
+  if (!target) return;
+
+  const tr = target.getBoundingClientRect();
+  const pr = play.getBoundingClientRect();
+  const sx = pr.left + pr.width / 2;
+  const sy = pr.top + pr.height * 0.42;
+
+  const p = document.createElement('span');
+  p.className = 'pearl-fly';
+  p.style.left = sx + 'px';
+  p.style.top = sy + 'px';
+  document.body.appendChild(p);
+
+  const dx = tr.left + tr.width / 2 - sx;
+  const dy = tr.top + tr.height / 2 - sy;
+
+  if (p.animate) {
+    const a = p.animate([
+      { transform: 'translate(-50%,-50%) scale(.4)', opacity: 0.2 },
+      { transform: 'translate(-50%,-50%) scale(1.15)', opacity: 1, offset: 0.25 },
+      { transform: 'translate(calc(-50% + ' + dx + 'px), calc(-50% + ' + dy + 'px)) scale(.55)', opacity: 0.95 }
+    ], { duration: 780, easing: 'cubic-bezier(.3,.8,.3,1)', fill: 'forwards' });
+    a.onfinish = () => { p.remove(); target.classList.add('on'); };
+  } else {
+    p.remove();
+    target.classList.add('on');
+  }
+}
+
+function burstConfetti(n, host) {
+  const parent = host || fx;
+  const colors = ['#ffd166', '#ff8fb8', '#6fd07a', '#ff9f43', '#ffffff'];
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'confetti' + (host ? ' finale-confetti' : '');
+    s.style.left = (8 + Math.random() * 84) + 'vw';
+    s.style.top = (8 + Math.random() * 30) + 'vh';
+    s.style.background = colors[i % colors.length];
+    s.style.animationDelay = (Math.random() * 0.35) + 's';
+    s.style.setProperty('--rx', (Math.random() * 480 - 240) + 'deg');
+    parent.appendChild(s);
+    setTimeout(() => s.remove(), 2600);
+  }
+}
+
+/* =========================================================
+   Mulai / final
+   ========================================================= */
+function startGame() {
+  audioCtx();
+
+  startOverlay.classList.remove('show');
+  rewardOverlay.classList.remove('show');
+  finaleOverlay.classList.remove('show');
+  breakOverlay.classList.remove('show');
+  parentOverlay.classList.remove('show');
+
+  state.round = 0;
+  state.pearls = 0;
+  state.done = 0;
+  state.seconds = 0;
+  state.playing = true;
+  state.paused = false;
+  state.locked = true;
+
+  paintCrown();
+  startTimer();
+
+  speak(state.lang === 'id' ? 'Halo! Aku Boni.' : 'Hi! I am Boni.');
+
+  setTimeout(showRound, 1500);
+}
+
+function showFinale() {
+  state.playing = false;
+  state.locked = true;
+  state.paused = false;
+  clearTimers();
+  stopTimer();
+
+  state.stars += 2;
+  store.set('pb_stars', state.stars);
+
+  $('#finaleCast').innerHTML =
+    '<span class="b">' + bunnySVG() + '</span>' + basketSVG();
+  $('#finaleText').textContent = state.lang === 'id'
+    ? 'Boni melompat senang. Kanaya hebat membantu!'
+    : 'Boni is hopping happily. Great job helping!';
+
+  finaleOverlay.classList.add('show');
+  showPetals(26);
+  burstConfetti(44, finaleOverlay);
+  sfx.win();
+
+  speak(state.lang === 'id'
+    ? 'Yeay! Kebun Boni panen raya. Terima kasih, Kanaya!'
+    : 'Yay! Boni’s garden is full of carrots. Thank you!');
+}
+
+function showPetals(n) {
+  for (let i = 0; i < n; i++) {
+    const s = document.createElement('span');
+    s.className = 'petal';
+    s.style.left = Math.random() * 100 + 'vw';
+    s.style.animationDuration = (6 + Math.random() * 6) + 's';
+    s.style.animationDelay = (Math.random() * 4) + 's';
+    s.style.opacity = (0.4 + Math.random() * 0.5).toFixed(2);
+    s.style.setProperty('--dx', (Math.random() * 60 - 30) + 'px');
+    s.style.background = Math.random() < 0.5 ? '#ffd1e3' : '#fff3b0';
+    finaleOverlay.appendChild(s);
+    setTimeout(() => s.remove(), 13000);
+  }
+}
+
+/* =========================================================
+   Timer & istirahat
+   ========================================================= */
+function startTimer() {
+  stopTimer();
+  state.timer = setInterval(() => {
+    if (!state.playing || state.paused || document.hidden) return;
+    state.seconds++;
+    if (state.seconds >= state.limit * 60) showBreak();
+  }, 1000);
+}
+
+function stopTimer() {
+  if (state.timer) clearInterval(state.timer);
+  state.timer = null;
+}
+
+function showBreak() {
+  state.paused = true;
+  clearTimers();
+  breakOverlay.classList.add('show');
+  resumeHold.reset();
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+  speak(state.lang === 'id'
+    ? 'Waktunya istirahat sebentar. Minum air, ya.'
+    : 'Time for a little break. Have some water.');
+}
+
+/* =========================================================
+   Gate orang tua
+   ========================================================= */
+function holdButton(el, ms, onDone) {
+  let raf = 0;
+  let start = 0;
+  let done = false;
+
+  function reset() {
+    cancelAnimationFrame(raf);
+    if (!done) {
+      el.style.setProperty('--p', 0);
+      el.classList.remove('holding');
+    }
+  }
+
+  function step(t) {
+    if (!start) start = t;
+    const p = Math.min(1, (t - start) / ms);
+    el.style.setProperty('--p', p.toFixed(3));
+    if (p >= 1) {
+      done = true;
+      el.classList.remove('holding');
+      el.style.setProperty('--p', 1);
+      onDone();
+    } else {
+      raf = requestAnimationFrame(step);
+    }
+  }
+
+  function begin(e) {
+    if (e) e.preventDefault();
+    if (done) return;
+    start = 0;
+    el.classList.add('holding');
+    cancelAnimationFrame(raf);
+    raf = requestAnimationFrame(step);
+  }
+
+  el.addEventListener('pointerdown', begin);
+  ['pointerup', 'pointercancel', 'pointerleave'].forEach(ev => el.addEventListener(ev, reset));
+  el.addEventListener('keydown', e => {
+    if ((e.key === ' ' || e.key === 'Enter') && !e.repeat) begin(e);
+  });
+  el.addEventListener('keyup', e => {
+    if (e.key === ' ' || e.key === 'Enter') reset();
+  });
+
+  return {
+    reset() {
+      done = false;
+      start = 0;
+      el.style.setProperty('--p', 0);
+      el.classList.remove('holding');
+      cancelAnimationFrame(raf);
+    }
+  };
+}
+
+/* =========================================================
+   Pengaturan
+   ========================================================= */
+function refreshSettingsUI() {
+  const st = $('#soundToggle');
+  st.textContent = state.sound ? 'ON' : 'OFF';
+  st.classList.toggle('on', state.sound);
+  st.setAttribute('aria-pressed', String(state.sound));
+
+  $$('#langSeg button').forEach(b => b.classList.toggle('on', b.dataset.lang === state.lang));
+  $$('#limitSeg button').forEach(b => b.classList.toggle('on', Number(b.dataset.limit) === state.limit));
+  $('#starNote').textContent = 'Total ' + state.stars + ' bintang di perangkat ini';
+}
+
+function openGate() {
+  parentOverlay.classList.add('show');
+  state.paused = true;
+  $('#gateView').hidden = false;
+  $('#settingsView').hidden = true;
+  gateHold.reset();
+  refreshSettingsUI();
+}
+
+function openSettings() {
+  $('#gateView').hidden = true;
+  $('#settingsView').hidden = false;
+  refreshSettingsUI();
+}
+
+function closeParent() {
+  parentOverlay.classList.remove('show');
+  state.paused = breakOverlay.classList.contains('show');
+}
+
+const gateHold = holdButton($('#gateHold'), 3000, openSettings);
+const resumeHold = holdButton($('#resumeHold'), 3000, () => {
+  breakOverlay.classList.remove('show');
+  state.paused = false;
+  state.seconds = 0;
+  speak(state.lang === 'id' ? 'Ayo lanjut bermain!' : 'Let us play again!');
+  if (state.playing) armHint();
+});
+
+/* =========================================================
+   Efek latar
+   ========================================================= */
+function spawnPetal() {
+  if (document.hidden) return;
+  const s = document.createElement('span');
+  s.className = 'petal drift';
+  const size = 5 + Math.random() * 4;
+  s.style.width = size + 'px';
+  s.style.height = size + 'px';
+  s.style.left = (2 + Math.random() * 96) + '%';
+  s.style.animationDuration = (9 + Math.random() * 7) + 's';
+  s.style.setProperty('--dx', (Math.random() * 50 - 25) + 'px');
+  $('.scene').appendChild(s);
+  setTimeout(() => s.remove(), 17000);
+}
+
+/* =========================================================
+   Event
+   ========================================================= */
+$('#bunny').innerHTML = bunnySVG();
+$('#startBunny').innerHTML = bunnySVG();
+$('#finaleArt').innerHTML = rainbowSVG();
+
+paintCrown();
+
+$('#startBtn').addEventListener('click', startGame);
+$('#startParent').addEventListener('click', openGate);
+$('#parentBtn').addEventListener('click', openGate);
+$('#gateCancel').addEventListener('click', closeParent);
+$('#settingsClose').addEventListener('click', closeParent);
+
+$('#rewardNext').addEventListener('click', () => {
+  rewardOverlay.classList.remove('show');
+  state.round++;
+  showRound();
+});
+
+$('#replayBtn').addEventListener('click', () => {
+  finaleOverlay.querySelectorAll('.petal').forEach(s => s.remove());
+  startGame();
+});
+
+$('#repeatBtn').addEventListener('click', () => {
+  if (!state.playing) return;
+  speakPrompt(state.current, true);
+  showHint();
+  armHint();
+});
+
+$('#soundBtn').addEventListener('click', () => {
+  state.sound = !state.sound;
+  store.set('pb_sound', state.sound);
+  $('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+  if (!state.sound) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  } else {
+    audioCtx();
+    blip(700, 1000, 0.1, 'sine', 0.12);
+  }
+});
+
+$('#soundToggle').addEventListener('click', () => {
+  state.sound = !state.sound;
+  store.set('pb_sound', state.sound);
+  $('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+  refreshSettingsUI();
+  if (state.sound) speak(state.lang === 'id' ? 'Suara dinyalakan.' : 'Sound is on.');
+});
+
+$('#langSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-lang]');
+  if (!b) return;
+  state.lang = b.dataset.lang;
+  store.set('pb_lang', state.lang);
+  pickVoice();
+  refreshSettingsUI();
+  if (state.playing && state.current) paintPrompt(state.current);
+  speak(state.lang === 'id' ? 'Bahasa Indonesia.' : 'English language.');
+});
+
+$('#limitSeg').addEventListener('click', e => {
+  const b = e.target.closest('button[data-limit]');
+  if (!b) return;
+  state.limit = Number(b.dataset.limit);
+  store.set('pb_limit', state.limit);
+  state.seconds = 0;
+  refreshSettingsUI();
+});
+
+$('#resetBtn').addEventListener('click', () => {
+  state.stars = 0;
+  store.set('pb_stars', 0);
+  refreshSettingsUI();
+  $('#starNote').textContent = 'Bintang sudah direset';
+});
+
+$('#homeBtn').addEventListener('click', () => {
+  try { window.speechSynthesis.cancel(); } catch (e) {}
+});
+
+document.addEventListener('visibilitychange', () => {
+  if (document.hidden) {
+    try { window.speechSynthesis.cancel(); } catch (e) {}
+  }
+});
+
+/* =========================================================
+   Inisialisasi
+   ========================================================= */
+$('#soundBtn').textContent = state.sound ? '🔊' : '🔇';
+
+if ('speechSynthesis' in window) {
+  pickVoice();
+  window.speechSynthesis.onvoiceschanged = pickVoice;
+}
+
+setInterval(spawnPetal, 1600);
+spawnPetal();
+setTimeout(spawnPetal, 700);
+
+refreshSettingsUI();
+window.__game = state;
+
+if (params.get('demo') === '1') {
+  setTimeout(() => {
+    startGame();
+    const r = parseInt(params.get('r') || '1', 10);
+    if (r > 1 && r <= ROUNDS.length) {
+      state.round = r - 1;
+      state.pearls = r - 1;
+      paintCrown();
+      setTimeout(showRound, 1000);
+    }
+  }, 250);
+}
+</script>
+</body>
+</html>

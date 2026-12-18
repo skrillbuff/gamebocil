@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, user-scalable=no">
+<meta name="theme-color" content="#052b3a">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%91%91%3C/text%3E%3C/svg%3E">
+<title>Putri Kanaya — Main sambil Belajar</title>
+<style>
+  :root{
+    --deep:#052b3a; --deep2:#0a5568; --aqua:#39d5c8; --pink:#ff8fb8;
+    --gold:#ffd166; --cream:#fff6e6; --ink:#06323c; --violet:#8f7bff;
+    --card:rgba(255,255,255,.10); --line:rgba(255,255,255,.22);
+    --font:"Comic Sans MS","Segoe UI Rounded","Trebuchet MS",system-ui,-apple-system,sans-serif;
+  }
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{height:100%}
+  body{
+    margin:0;font-family:var(--font);color:#fff;overflow-x:hidden;
+    background:
+      radial-gradient(120% 70% at 50% 0%, #12798a 0%, transparent 55%),
+      radial-gradient(90% 60% at 15% 20%, rgba(143,123,255,.35) 0%, transparent 60%),
+      radial-gradient(80% 50% at 90% 10%, rgba(255,143,184,.22) 0%, transparent 60%),
+      linear-gradient(180deg,#052b3a 0%,#074556 45%,#0b6b78 75%,#128a8c 100%);
+    background-attachment:fixed;
+    min-height:100dvh;
+  }
+  .wrap{max-width:980px;margin:0 auto;padding:calc(14px + env(safe-area-inset-top)) 18px 28px}
+
+  /* dekorasi gelembung */
+  .deco{position:fixed;inset:0;pointer-events:none;overflow:hidden;z-index:0}
+  .deco i{position:absolute;border-radius:50%;border:1.5px solid rgba(255,255,255,.28);
+    background:radial-gradient(circle at 32% 28%, rgba(255,255,255,.55), rgba(255,255,255,0) 45%);
+    animation:rise linear infinite;opacity:.5}
+  @keyframes rise{from{transform:translateY(20vh) scale(.8);opacity:0}
+    15%{opacity:.55} to{transform:translateY(-115vh) scale(1.1);opacity:0}}
+
+  header{position:relative;z-index:2;display:flex;align-items:center;gap:14px;margin-bottom:18px}
+  .logo{width:58px;height:58px;flex:0 0 auto;display:grid;place-items:center;font-size:30px;
+    border-radius:20px;background:linear-gradient(145deg,#ffd166,#ff9ec7 60%,#8f7bff);
+    box-shadow:0 10px 26px rgba(0,0,0,.35), inset 0 2px 0 rgba(255,255,255,.5)}
+  .brand h1{margin:0;font-size:clamp(22px,6vw,30px);letter-spacing:.4px;
+    text-shadow:0 3px 0 rgba(0,0,0,.18)}
+  .brand p{margin:2px 0 0;font-size:12px;opacity:.8;white-space:nowrap}
+  .stars{margin-left:auto;display:flex;align-items:center;gap:7px;font-size:17px;
+    background:var(--card);border:1px solid var(--line);padding:9px 14px;border-radius:999px;
+    backdrop-filter:blur(8px)}
+  .stars b{font-size:19px;color:var(--gold)}
+
+  .lead{position:relative;z-index:2;font-size:14px;line-height:1.55;opacity:.86;
+    max-width:620px;margin:0 0 18px}
+
+  .grid{position:relative;z-index:2;display:grid;gap:14px;
+    grid-template-columns:repeat(auto-fill,minmax(158px,1fr))}
+
+  .card{position:relative;display:flex;flex-direction:column;text-decoration:none;color:#fff;
+    border-radius:26px;overflow:hidden;border:1px solid var(--line);
+    background:linear-gradient(160deg,rgba(255,255,255,.16),rgba(255,255,255,.05));
+    box-shadow:0 14px 30px rgba(0,0,0,.22), inset 0 1px 0 rgba(255,255,255,.25);
+    transition:transform .18s ease, box-shadow .18s ease;min-height:212px}
+  .card:active{transform:scale(.97)}
+  .card .thumb{height:102px;display:grid;place-items:center;font-size:52px;position:relative;
+    padding-top:10px;padding-right:16px;filter:drop-shadow(0 6px 10px rgba(0,0,0,.25))}
+  .card .thumb::before{content:"";position:absolute;width:96px;height:96px;border-radius:50%;
+    background:radial-gradient(circle,rgba(255,255,255,.35),rgba(255,255,255,0) 68%)}
+  .card .thumb::after{content:"";position:absolute;inset:auto 22% 10px;height:9px;border-radius:50%;
+    background:rgba(0,0,0,.18);filter:blur(6px)}
+  .card .meta{padding:6px 13px 13px;margin-top:auto;position:relative;z-index:1}
+  .card h2{margin:0;font-size:14.5px;line-height:1.22;min-height:2.5em}
+  .card p{margin:2px 0 0;font-size:11px;line-height:1.35;opacity:.75;min-height:2.7em}
+  .card .badge{position:absolute;top:8px;right:8px;z-index:3;font-size:9.5px;font-weight:700;
+    letter-spacing:.6px;padding:4px 8px;border-radius:999px;background:var(--gold);color:#4a3200;
+    box-shadow:0 4px 10px rgba(0,0,0,.2)}
+  .card.soon{opacity:.62}
+  .card.soon .badge{background:rgba(255,255,255,.22);color:#fff}
+  .card.play{border-color:rgba(255,209,102,.75);
+    box-shadow:0 16px 38px rgba(0,0,0,.3), 0 0 0 4px rgba(255,209,102,.14), inset 0 1px 0 rgba(255,255,255,.35)}
+  .card.play:active{transform:scale(.965)}
+  .card.play .thumb{animation:bob 3.4s ease-in-out infinite}
+  @keyframes bob{50%{transform:translateY(-6px)}}
+
+  .t-mermaid{background:linear-gradient(160deg,#1c8f9a,#0b4d6b 55%,#5b3f9e)}
+  .t-ice{background:linear-gradient(160deg,#9fe8ff,#4a7bd8 55%,#2a3f86)}
+  .t-garden{background:linear-gradient(160deg,#8bdc8a,#2f9c74 55%,#1d6b5c)}
+  .t-memory{background:linear-gradient(160deg,#ffd8a8,#e08b5c 55%,#8c4d3a)}
+  .t-salon{background:linear-gradient(160deg,#ffc2e2,#c76bc0 55%,#6a3f9e)}
+  .t-dance{background:linear-gradient(160deg,#ffb3a7,#ff6f91 55%,#a03b6b)}
+  .t-number{background:linear-gradient(160deg,#ffe6a1,#e0a93b 55%,#8a5a1e)}
+  .t-word{background:linear-gradient(160deg,#b8f0ff,#3fb9d6 55%,#1c5e8a)}
+
+  footer{position:relative;z-index:2;margin-top:22px;display:flex;flex-direction:column;
+    align-items:center;gap:10px}
+  #parentBtn{font-family:var(--font);font-size:13.5px;color:#fff;background:rgba(255,255,255,.1);
+    border:1px solid var(--line);padding:11px 20px;border-radius:999px;cursor:pointer}
+  #parentBtn:active{background:rgba(255,255,255,.18)}
+  footer p{margin:0;font-size:11.5px;opacity:.62;text-align:center}
+
+  /* modal orang tua */
+  .modal{position:fixed;inset:0;z-index:50;display:none;place-items:center;padding:22px;
+    background:rgba(3,20,27,.7);backdrop-filter:blur(8px)}
+  .modal.open{display:grid}
+  .sheet{width:min(460px,100%);max-height:86dvh;overflow:auto;background:var(--cream);color:var(--ink);
+    border-radius:28px;padding:24px;box-shadow:0 30px 70px rgba(0,0,0,.45);
+    animation:sheetIn .22s ease}
+  @keyframes sheetIn{from{transform:translateY(14px) scale(.97);opacity:0}}
+  .sheet h2{margin:0 0 6px;font-size:21px}
+  .sheet p{font-size:13.5px;line-height:1.55;margin:8px 0}
+  .sheet ul{margin:8px 0;padding-left:20px;font-size:13.5px;line-height:1.6}
+  .sheet .close{margin-top:14px;width:100%;font-family:var(--font);font-size:16px;font-weight:700;
+    padding:15px;border:0;border-radius:16px;background:linear-gradient(180deg,#ffe08a,#ffc94d);
+    color:#4a3200;cursor:pointer;box-shadow:0 6px 0 #c99a24}
+  .sheet .close:active{transform:translateY(2px);box-shadow:0 4px 0 #c99a24}
+  .tip{background:#e8f7f4;border-left:4px solid #2f9c74;padding:10px 12px;border-radius:10px;
+    font-size:13px;line-height:1.5;margin:12px 0}
+  .sheet code{background:#efe6d4;padding:1px 5px;border-radius:5px;font-size:12px}
+</style>
+</head>
+<body>
+
+<div class="deco" aria-hidden="true">
+  <i style="left:6%;width:26px;height:26px;animation-duration:16s;animation-delay:0s"></i>
+  <i style="left:22%;width:14px;height:14px;animation-duration:12s;animation-delay:3s"></i>
+  <i style="left:48%;width:34px;height:34px;animation-duration:19s;animation-delay:6s"></i>
+  <i style="left:70%;width:18px;height:18px;animation-duration:14s;animation-delay:1.5s"></i>
+  <i style="left:86%;width:24px;height:24px;animation-duration:17s;animation-delay:8s"></i>
+  <i style="left:60%;width:10px;height:10px;animation-duration:11s;animation-delay:5s"></i>
+</div>
+
+<div class="wrap">
+  <header>
+    <div class="logo" aria-hidden="true">👑</div>
+    <div class="brand">
+      <h1>Putri Kanaya</h1>
+      <p>Main sambil belajar · 3+</p>
+    </div>
+    <div class="stars" aria-label="Bintang yang dikumpulkan">⭐ <b id="starCount">0</b></div>
+  </header>
+
+  <p class="lead">Pilih petualangan. Semua game bisa dimainkan tanpa internet,
+    tanpa iklan, dan tanpa bisa kalah.</p>
+
+  <main class="grid" id="grid">
+    <a class="card play" href="putri-duyung.html" aria-label="Main Lala dan Permata Laut">
+      <div class="thumb t-mermaid" aria-hidden="true">🧜‍♀️</div>
+      <div class="meta">
+        <h2>Lala &amp; Permata Laut</h2>
+        <p>Hitung · warna · ukuran</p>
+      </div>
+      <span class="badge">MAIN</span>
+    </a>
+
+    <a class="card play" href="istana-es.html" aria-label="Main Istana Es Ratu Salju">
+      <div class="thumb t-ice" aria-hidden="true">❄️</div>
+      <div class="meta"><h2>Istana Es Ratu Salju</h2><p>Bentuk · warna · ukuran</p></div>
+      <span class="badge">MAIN</span>
+    </a>
+
+    <a class="card play" href="kebun-boni.html" aria-label="Main Kebun Kelinci Boni">
+      <div class="thumb t-garden" aria-hidden="true">🐰</div>
+      <div class="meta"><h2>Kebun Kelinci Boni</h2><p>Menanam · menyiram · memetik</p></div>
+      <span class="badge">MAIN</span>
+    </a>
+
+    <a class="card play" href="memori-kerang.html" aria-label="Main Memori Kerang">
+      <div class="thumb t-memory" aria-hidden="true">🐚</div>
+      <div class="meta"><h2>Memori Kerang</h2><p>Ingatan · atensi · nama benda</p></div>
+      <span class="badge">MAIN</span>
+    </a>
+
+    <a class="card play" href="salon-putri.html" aria-label="Main Salon Putri">
+      <div class="thumb t-salon" aria-hidden="true">👑</div>
+      <div class="meta"><h2>Salon Putri</h2><p>Warna · tubuh · urutan</p></div>
+      <span class="badge">MAIN</span>
+    </a>
+
+    <a class="card play" href="pesta-dansa.html" aria-label="Main Pesta Dansa">
+      <div class="thumb t-dance" aria-hidden="true">💃</div>
+      <div class="meta"><h2>Pesta Dansa</h2><p>Irama · tempo · gerak</p></div>
+      <span class="badge">MAIN</span>
+    </a>
+
+    <a class="card soon" href="#" aria-disabled="true" tabindex="-1">
+      <div class="thumb t-number" aria-hidden="true">🏰</div>
+      <div class="meta"><h2>Kastel Angka</h2><p>Angka 1–10 · lebih-kurang</p></div>
+      <span class="badge">SEGERA</span>
+    </a>
+
+    <a class="card soon" href="#" aria-disabled="true" tabindex="-1">
+      <div class="thumb t-word" aria-hidden="true">⛵</div>
+      <div class="meta"><h2>Perahu Kata</h2><p>Kosakata · bunyi huruf</p></div>
+      <span class="badge">SEGERA</span>
+    </a>
+  </main>
+
+  <footer>
+    <button id="parentBtn" type="button">👨‍👩‍👧 Untuk Orang Tua</button>
+    <p>Tanpa iklan · tanpa data keluar · sesi 10 menit</p>
+  </footer>
+</div>
+
+<div class="modal" id="parentModal" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="sheet">
+    <h2 id="pmTitle">Untuk Orang Tua</h2>
+    <p><b>Putri Kanaya</b> adalah kumpulan game kecil untuk anak usia 3–5 tahun.
+      Fokusnya bukan mengejar skor, tetapi <b>bermain sambil belajar</b>: berhitung,
+      warna, ukuran, kosakata, dan mengikuti instruksi satu langkah.</p>
+
+    <div class="tip">
+      <b>Pendampingan itu penting.</b> Duduklah di dekat anak, terutama 2–3 kali
+      pertamanya. Sesekali bertanya, “Mana yang merah?” atau “Berapa kerangnya?”
+      supaya belajar pindah ke dunia nyata.
+    </div>
+
+    <ul>
+      <li><b>10 menit per sesi</b>, lalu layar istirahat. Sesuai anjuran WHO/AAP
+        untuk usia 2–4 tahun: maksimal 1 jam/hari, lebih sedikit lebih baik.</li>
+      <li><b>Tanpa iklan, tanpa akun, tanpa analytics.</b> Bintang hanya disimpan
+        di perangkat ini.</li>
+      <li><b>Tanpa tautan keluar</b> dan tanpa kamera/mikrofon.</li>
+      <li>Game yang sudah bisa dimainkan: <b>Lala &amp; Permata Laut</b>,
+        <b>Istana Es Ratu Salju</b>, <b>Kebun Kelinci Boni</b>,
+        <b>Memori Kerang</b>, dan <b>Salon Putri</b>. Berikutnya:
+        Pesta Dansa, Kastel Angka, Perahu Kata.</li>
+    </ul>
+
+    <p>Rencana lengkap, referensi jurnal, dan cara menguji ada di file
+      <code>RENCANA.md</code> di folder yang sama.</p>
+
+    <button class="close" id="closeParent" type="button">Tutup</button>
+  </div>
+</div>
+
+<script>
+  const starEl = document.getElementById('starCount');
+  try {
+    const s = JSON.parse(localStorage.getItem('pb_stars') || '0');
+    starEl.textContent = Number(s) || 0;
+  } catch (e) { starEl.textContent = '0'; }
+
+  const modal = document.getElementById('parentModal');
+  document.getElementById('parentBtn').addEventListener('click', () => modal.classList.add('open'));
+  document.getElementById('closeParent').addEventListener('click', () => modal.classList.remove('open'));
+  modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
+
+  // kartu "segera" tidak melakukan apa-apa
+  document.querySelectorAll('.card.soon').forEach(c => {
+    c.addEventListener('click', (e) => e.preventDefault());
+  });
+</script>
+</body>
+</html>
