@@ -179,16 +179,16 @@
       <span class="badge">MAIN</span>
     </a>
 
-    <a class="card soon" href="#" aria-disabled="true" tabindex="-1">
+    <a class="card play" href="kastel-angka.html" aria-label="Main Kastel Angka">
       <div class="thumb t-number" aria-hidden="true">🏰</div>
-      <div class="meta"><h2>Kastel Angka</h2><p>Angka 1–10 · lebih-kurang</p></div>
-      <span class="badge">SEGERA</span>
+      <div class="meta"><h2>Kastel Angka</h2><p>Angka 1–6 · hitung · lebih-kurang</p></div>
+      <span class="badge">MAIN</span>
     </a>
 
-    <a class="card soon" href="#" aria-disabled="true" tabindex="-1">
+    <a class="card play" href="perahu-kata.html" aria-label="Main Perahu Kata">
       <div class="thumb t-word" aria-hidden="true">⛵</div>
       <div class="meta"><h2>Perahu Kata</h2><p>Kosakata · bunyi huruf</p></div>
-      <span class="badge">SEGERA</span>
+      <span class="badge">MAIN</span>
     </a>
   </main>
 
@@ -217,10 +217,10 @@
       <li><b>Tanpa iklan, tanpa akun, tanpa analytics.</b> Bintang hanya disimpan
         di perangkat ini.</li>
       <li><b>Tanpa tautan keluar</b> dan tanpa kamera/mikrofon.</li>
-      <li>Game yang sudah bisa dimainkan: <b>Lala &amp; Permata Laut</b>,
+      <li>Semua <b>8 game</b> sudah bisa dimainkan: <b>Lala &amp; Permata Laut</b>,
         <b>Istana Es Ratu Salju</b>, <b>Kebun Kelinci Boni</b>,
-        <b>Memori Kerang</b>, dan <b>Salon Putri</b>. Berikutnya:
-        Pesta Dansa, Kastel Angka, Perahu Kata.</li>
+        <b>Memori Kerang</b>, <b>Salon Putri</b>, <b>Pesta Dansa</b>,
+        <b>Kastel Angka</b>, dan <b>Perahu Kata</b>.</li>
     </ul>
 
     <p>Rencana lengkap, referensi jurnal, dan cara menguji ada di file
@@ -242,7 +242,7 @@
   document.getElementById('closeParent').addEventListener('click', () => modal.classList.remove('open'));
   modal.addEventListener('click', (e) => { if (e.target === modal) modal.classList.remove('open'); });
 
-  // kartu "segera" tidak melakukan apa-apa
+  // penjaga untuk kartu yang belum siap (class "soon"); saat ini ke-8 kartu aktif
   document.querySelectorAll('.card.soon').forEach(c => {
     c.addEventListener('click', (e) => e.preventDefault());
   });

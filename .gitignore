@@ -5,6 +5,6 @@ Desktop.ini
 .DS_Store
 *~
 
-# Node (folder tools/ berisi skrip QA)
+# Node (folder ini tidak butuh dependensi; skrip QA sudah dibersihkan)
 node_modules/
 npm-debug.log*
